@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -467,13 +466,2396 @@
     </section>
 
     <!-- Player HUD -->
-    <section class="rounded-2xl px-3 py-2 bg-black/45 border border-amber-400/35 flex items-center justify-between 
-      const firebaseConfig = {
-  authDomain: "moruba-90659.firebaseapp.com",
-      apiKey: "AIzaSyBIr3LhUQz2OL-4TOY3-EcOh7gqhQotZ3A",
-  projectId: "moruba-90659",
-  storageBucket: "moruba-90659.firebasestorage.app",
-  messagingSenderId: "646152556605",
-  appId: "1:646152556605:web:ea308b084919c5c4e15a54",
-  measurementId: "G-85W6K4RCTZ"
-};
+    <section class="rounded-2xl px-3 py-2 bg-black/45 border border-amber-400/35 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="turnDotP1" class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b] shrink-0 transition-all"></div>
+        <div class="truncate">
+          <div class="flex items-center gap-1.5">
+            <span id="p1Name" class="font-semibold text-xs sm:text-sm text-amber-200 truncate">You</span>
+            <span id="p1TurnTag" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-amber-500/25 text-amber-200 border border-amber-400/40">Turn</span>
+          </div>
+          <p id="equippedSummary" class="text-[10px] text-stone-400 truncate">Red Clay Earth • River Pebbles</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="px-2.5 py-1 rounded-xl bg-stone-900/80 border border-amber-400/20 text-center">
+          <div class="text-[9px] uppercase tracking-wider text-stone-400">Board</div>
+          <div id="p1BoardCount" class="text-xs sm:text-sm font-bold text-amber-100 leading-tight">32</div>
+        </div>
+        <div class="px-2.5 py-1 rounded-xl bg-stone-900/80 border border-amber-400/25 text-center">
+          <div class="text-[9px] uppercase tracking-wider text-amber-300/80">Captured</div>
+          <div id="p1CapturedCount" class="text-xs sm:text-sm font-bold text-amber-300 leading-tight">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       BOTTOM NAVIGATION / ACTION BAR
+       ========================================================================= -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#140b07]/95 backdrop-blur-md border-t border-amber-400/20 px-1.5 py-1.5">
+    <div class="max-w-4xl mx-auto grid grid-cols-6 gap-1">
+      <button id="navQuickMatch" class="touch-btn rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-amber-100 transition">
+        <span class="text-base leading-none">⚔️</span><span>Quick</span>
+      </button>
+      <button id="navOnline" class="touch-btn relative rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-emerald-300 transition">
+        <span id="onlineStatusDot" class="absolute top-1.5 right-2 sm:right-5 w-2 h-2 rounded-full bg-stone-500"></span>
+        <span class="text-base leading-none">🌐</span><span>Online</span>
+      </button>
+      <button id="navCompetitions" class="touch-btn rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-yellow-200 transition">
+        <span class="text-base leading-none">🏆</span><span>Compete</span>
+      </button>
+      <button id="navDaily" class="touch-btn relative rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-orange-200 transition">
+        <span id="dailyNotifDot" class="hidden absolute top-1.5 right-2 sm:right-5 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-[#140b07] animate-pulse"></span>
+        <span class="text-base leading-none">🎁</span><span>Daily</span>
+      </button>
+      <button id="navShop" class="touch-btn rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-amber-200 transition">
+        <span class="text-base leading-none">🎨</span><span>Shop</span>
+      </button>
+      <button id="navRules" class="touch-btn rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-stone-200 transition">
+        <span class="text-base leading-none">⚙️</span><span>Rules</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       ONLINE MULTIPLAYER LOBBY MODAL (FIREBASE FIRESTORE)
+       ========================================================================= -->
+  <div id="onlineModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="w-full max-w-lg max-h-[92dvh] rounded-3xl bg-[#1f130d] border border-emerald-400/35 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-amber-200/15 flex items-center justify-between bg-[#140b07]">
+        <div>
+          <h2 class="font-display font-bold text-base sm:text-lg text-emerald-200">🌐 Online Multiplayer</h2>
+          <p id="onlineConnText" class="text-[11px] text-amber-200/70">Connecting to Village Server...</p>
+        </div>
+        <button data-close="onlineModal" class="touch-btn rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-4 space-y-4 overflow-y-auto modal-scroll">
+        <!-- Setup Notice if Firebase Config is not pasted yet -->
+        <div id="firebaseSetupBanner" class="hidden rounded-2xl p-3.5 bg-amber-950/70 border border-amber-400/45 text-xs text-amber-100 space-y-1.5">
+          <div class="font-bold text-amber-300">⚙️ GitHub Pages Setup Needed for Online Play</div>
+          <p class="leading-relaxed text-amber-100/85">
+            Open <code class="px-1 py-0.5 rounded bg-black/40 text-yellow-200">moruba.html</code> (or <code class="px-1 py-0.5 rounded bg-black/40 text-yellow-200">index.html</code>) and paste your free Firebase project keys into <code class="px-1 py-0.5 rounded bg-black/40 text-yellow-200">CUSTOM_FIREBASE_CONFIG</code> at the top of the script. All offline AI, Competitions, Daily Check-In &amp; Shop features work right now!
+          </p>
+        </div>
+
+        <!-- Player Nickname -->
+        <div class="rounded-2xl p-3 bg-stone-950/75 border border-amber-200/15 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="onlineNicknameInput" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Your Nickname</label>
+            <span class="text-[10px] text-emerald-300 font-semibold">+10 🃏 Win • +3 🃏 Play</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="onlineNicknameInput" type="text" maxlength="16" placeholder="e.g. PolokwaneKing" class="flex-1 min-h-[44px] rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-xs sm:text-sm text-amber-50 focus:outline-none focus:border-emerald-400" />
+            <button id="btnSaveNickname" class="touch-btn px-3.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-xs font-bold text-amber-200 border border-amber-200/20">Save</button>
+          </div>
+        </div>
+
+        <!-- Active Waiting Room Card (Shown after Creating a Room) -->
+        <div id="waitingRoomCard" class="hidden rounded-2xl p-4 bg-gradient-to-br from-emerald-950/75 to-stone-950 border border-emerald-400/50 space-y-3 text-center">
+          <div class="text-xs uppercase tracking-wider text-emerald-300 font-bold">Waiting for Opponent...</div>
+          <div id="waitingRoomCode" class="font-display text-2xl font-extrabold tracking-widest text-yellow-300">MRB-000</div>
+          <p class="text-[11px] text-stone-300">Send this code or invite link to a friend. The match starts automatically when they join!</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnWhatsappInvite" class="touch-btn rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-stone-950 font-extrabold text-xs transition">
+              💬 Share WhatsApp
+            </button>
+            <button id="btnCopyRoomLink" class="touch-btn rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/40 text-amber-100 font-bold text-xs transition">
+              🔗 Copy Invite Link
+            </button>
+          </div>
+          <button id="btnCancelWaiting" class="touch-btn w-full rounded-xl bg-stone-800 hover:bg-stone-700 text-xs font-semibold text-red-300 border border-red-400/20">
+            Cancel Room
+          </button>
+        </div>
+
+        <!-- Create & Join Controls -->
+        <div id="onlineLobbyControls" class="space-y-3">
+          <div class="rounded-2xl p-3.5 bg-stone-950/75 border border-emerald-400/25 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-200">Host a Match</span>
+              <label class="flex items-center gap-1.5 text-[11px] text-stone-300 cursor-pointer">
+                <input id="chkPublicRoom" type="checkbox" checked class="accent-emerald-500 w-4 h-4 rounded" />
+                <span>Public Room</span>
+              </label>
+            </div>
+            <button id="btnCreateRoom" class="touch-btn w-full rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition disabled:opacity-45">
+              ➕ Create Room (Uses Current Rules)
+            </button>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-stone-950/75 border border-amber-200/15 space-y-2">
+            <label for="joinCodeInput" class="block text-xs font-bold text-amber-200">Join by Room Code</label>
+            <div class="flex gap-2">
+              <input id="joinCodeInput" type="text" maxlength="10" placeholder="MRB-482" class="flex-1 min-h-[44px] rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-xs sm:text-sm text-amber-50 uppercase focus:outline-none focus:border-amber-400" />
+              <button id="btnJoinCode" class="touch-btn px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-extrabold text-white transition disabled:opacity-45">Join</button>
+            </div>
+            <p id="joinErrorMsg" class="text-[11px] text-red-400 hidden"></p>
+          </div>
+
+          <!-- Open Public Rooms -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Open Public Rooms</h3>
+              <span id="publicRoomsCount" class="text-[11px] text-stone-400">0 waiting</span>
+            </div>
+            <div id="publicRoomsList" class="space-y-2">
+              <div class="rounded-xl p-3 bg-stone-950/50 border border-white/10 text-center text-xs text-stone-400">
+                No public rooms waiting right now. Create one above!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       COMPETITIONS MODAL
+       ========================================================================= -->
+  <div id="compModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="w-full max-w-lg max-h-[90dvh] rounded-3xl bg-[#1f130d] border border-yellow-400/35 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-amber-200/15 flex items-center justify-between bg-[#140b07]">
+        <div>
+          <h2 class="font-display font-bold text-base sm:text-lg text-yellow-200">🏆 Village Competitions</h2>
+          <p class="text-[11px] text-amber-200/65">Win matches &amp; trophies to earn collectible Moruba Cards</p>
+        </div>
+        <button data-close="compModal" class="touch-btn rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm flex items-center justify-center">✕</button>
+      </div>
+      <div id="compList" class="p-4 space-y-3.5 overflow-y-auto modal-scroll">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DAILY CHECK-IN & QUESTS MODAL
+       ========================================================================= -->
+  <div id="dailyModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="w-full max-w-lg max-h-[90dvh] rounded-3xl bg-[#1f130d] border border-orange-400/35 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-amber-200/15 flex items-center justify-between bg-[#140b07]">
+        <div>
+          <h2 class="font-display font-bold text-base sm:text-lg text-orange-200">🎁 Daily Check-In &amp; Quests</h2>
+          <p class="text-[11px] text-amber-200/70">Next reset in <strong id="midnightCountdown" class="text-yellow-300 font-mono">00:00:00</strong></p>
+        </div>
+        <button data-close="dailyModal" class="touch-btn rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-4 space-y-4 overflow-y-auto modal-scroll">
+        <!-- 7-Day Streak Grid -->
+        <div class="rounded-2xl p-3.5 bg-stone-950/75 border border-amber-400/25 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">7-Day Login Streak</h3>
+            <span id="dailyStreakPill" class="px-2 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-[11px] font-bold text-orange-200">🔥 Day 1</span>
+          </div>
+          <div id="streakGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+          <button id="btnClaimDaily" class="touch-btn w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-extrabold text-xs sm:text-sm shadow-lg transition disabled:opacity-45 disabled:pointer-events-none">
+            Claim Today's Cards
+          </button>
+        </div>
+
+        <!-- 3 Daily Quests -->
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 px-1">Daily Quests (Resets at Midnight)</h3>
+          <div id="questsList" class="space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SHOP & LOCKER MODAL (BOARDS & STONES)
+       ========================================================================= -->
+  <div id="shopModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="w-full max-w-lg max-h-[92dvh] rounded-3xl bg-[#1f130d] border border-amber-400/35 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-amber-200/15 flex items-center justify-between bg-[#140b07]">
+        <div>
+          <h2 class="font-display font-bold text-base sm:text-lg text-amber-100">🎨 Shop &amp; Locker</h2>
+          <p class="text-[11px] text-amber-200/65">Your Balance: <strong id="shopCardBalance" class="text-yellow-300">🃏 0 Cards</strong></p>
+        </div>
+        <button data-close="shopModal" class="touch-btn rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 gap-2 px-4 pt-3 pb-1 bg-[#180e09]">
+        <button id="tabBoards" class="touch-btn rounded-xl bg-amber-500 text-stone-950 font-extrabold text-xs sm:text-sm transition">
+          🪵 Boards (High Tier)
+        </button>
+        <button id="tabStones" class="touch-btn rounded-xl bg-stone-800/80 text-amber-100 font-bold text-xs sm:text-sm transition">
+          💎 Stones
+        </button>
+      </div>
+
+      <div class="p-4 space-y-4 overflow-y-auto modal-scroll">
+        <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Support / Creator Unlock Code Box -->
+        <div class="rounded-2xl p-3.5 bg-stone-950/75 border border-amber-200/15 space-y-2">
+          <label for="redeemInput" class="block text-xs font-semibold text-amber-200/90">
+            Redeem Support Code
+          </label>
+          <div class="flex gap-2">
+            <input id="redeemInput" type="text" placeholder="e.g. MORUBA-BAOBAB" class="flex-1 min-h-[44px] rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-xs sm:text-sm text-amber-50 uppercase placeholder:normal-case placeholder:text-stone-500 focus:outline-none focus:border-amber-400" />
+            <button id="btnRedeemCode" class="touch-btn px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white transition">Redeem</button>
+          </div>
+          <p id="redeemMsg" class="text-[11px] hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PAYSTACK CHECKOUT MODAL
+       ========================================================================= -->
+  <div id="checkoutModal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-sm rounded-3xl bg-[#21140d] border border-amber-400/45 shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-amber-200/15 flex items-center justify-between bg-[#150c07]">
+        <div>
+          <h3 class="font-display font-bold text-base text-amber-100">Unlock Item</h3>
+          <p class="text-[11px] text-amber-300/80">Secure South African ZAR Checkout</p>
+        </div>
+        <button data-close="checkoutModal" class="touch-btn rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="rounded-2xl p-3.5 bg-stone-950/75 border border-amber-200/15 flex items-center justify-between">
+          <div>
+            <div id="checkoutItemName" class="font-bold text-sm text-amber-100">Baobab Carved Wood</div>
+            <div class="text-[11px] text-stone-400">Permanent unlock on this device</div>
+          </div>
+          <div id="checkoutItemPrice" class="text-xl font-extrabold text-yellow-300">R25</div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+          <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-200">Capitec Pay</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-200">Instant EFT</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200">Visa / Mastercard</span>
+        </div>
+
+        <button id="btnPaystackGo" class="touch-btn w-full rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition">
+          Pay Safely with Paystack (Capitec Pay / EFT / Card)
+        </button>
+
+        <p id="checkoutHelperText" class="text-[11px] text-center text-stone-400 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       RULES & SETUP DRAWER MODAL
+       ========================================================================= -->
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-md max-h-[90dvh] rounded-3xl bg-[#24150e] border border-amber-400/30 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-amber-200/15 flex items-center justify-between bg-[#1c100a]">
+        <div>
+          <h2 class="font-display font-bold text-base text-amber-100">⚙️ Village Rules &amp; Setup</h2>
+          <p class="text-[11px] text-amber-200/65">Customize board size, stones &amp; captures</p>
+        </div>
+        <button data-close="rulesModal" class="touch-btn rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-4 space-y-3.5 overflow-y-auto modal-scroll text-sm">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300/90 mb-1">Quick Match Mode</label>
+          <select id="optMode" class="w-full min-h-[44px] rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-amber-50">
+            <option value="tactical">vs Tactical AI</option>
+            <option value="casual">vs Casual AI</option>
+            <option value="pvp">2 Players (Pass &amp; Play)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300/90 mb-1">Board Width</label>
+            <select id="optCols" class="w-full min-h-[44px] rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-amber-50">
+              <option value="8">4 × 8 (Classic)</option>
+              <option value="10">4 × 10 (Medium)</option>
+              <option value="12">4 × 12 (Large)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300/90 mb-1">Starting Stones</label>
+            <select id="optStones" class="w-full min-h-[44px] rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-amber-50">
+              <option value="2">2 Stones</option>
+              <option value="3">3 Stones</option>
+              <option value="4">4 Stones</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300/90 mb-1">Capture Mode</label>
+          <select id="optCapture" class="w-full min-h-[44px] rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-amber-50">
+            <option value="both">Inner + Outer Capture (Classic)</option>
+            <option value="inner">Inner Row Only</option>
+          </select>
+        </div>
+
+        <label class="flex items-center justify-between rounded-xl p-3 bg-stone-900/80 border border-amber-200/15 cursor-pointer">
+          <div>
+            <div class="text-xs font-semibold text-amber-100">Bonus Free Pick</div>
+            <div class="text-[11px] text-stone-400">Capture an extra enemy pit of your choice on a capture</div>
+          </div>
+          <input id="optFreePick" type="checkbox" class="accent-amber-500 w-5 h-5 rounded" />
+        </label>
+      </div>
+
+      <div class="p-4 border-t border-amber-200/15 bg-[#1c100a] flex items-center gap-2">
+        <button id="btnCopyRules" class="touch-btn flex-1 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-200/20 text-xs font-semibold text-amber-200 transition">
+          🔗 Copy Rules Link
+        </button>
+        <button id="btnApplyRules" class="touch-btn flex-1 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-xs font-bold text-white shadow-lg transition">
+          Apply &amp; Play
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VICTORY / REWARD MODAL
+       ========================================================================= -->
+  <div id="victoryModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-[#24150e] border-2 border-amber-400/55 shadow-2xl p-6 text-center space-y-4">
+      <div id="victoryEmoji" class="text-5xl">🏆</div>
+      <div>
+        <h2 id="victoryTitle" class="font-display font-extrabold text-xl text-amber-200">You Win!</h2>
+        <p id="victoryReason" class="text-xs text-amber-100/80 mt-1">Opponent has no legal moves remaining.</p>
+      </div>
+
+      <!-- Animated Card Reward Pack -->
+      <div id="rewardBox" class="hidden rounded-2xl p-3.5 bg-gradient-to-br from-amber-500/25 to-yellow-600/15 border border-yellow-400/50">
+        <div class="text-[11px] uppercase tracking-wider text-yellow-200/80 font-bold">Moruba Card Pack Earned</div>
+        <div id="rewardCardsText" class="text-2xl font-extrabold text-yellow-300 mt-0.5">+2 🃏 Cards</div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 bg-stone-950/70 rounded-2xl p-3 border border-amber-200/15">
+        <div>
+          <div class="text-[10px] uppercase text-stone-400">Your Captures</div>
+          <div id="statP1Cap" class="text-lg font-bold text-amber-300">0</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase text-stone-400">Opponent Captures</div>
+          <div id="statP2Cap" class="text-lg font-bold text-teal-300">0</div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button id="btnVictorySecondary" class="touch-btn flex-1 rounded-xl bg-stone-800 hover:bg-stone-700 text-xs font-semibold text-amber-200 border border-amber-200/20 transition">
+          🎨 Open Shop
+        </button>
+        <button id="btnVictoryPrimary" class="touch-btn flex-1 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-xs font-bold text-white shadow-lg transition">
+          Play Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       UNLOCK CELEBRATION MODAL (Paystack Redirect or Code)
+       ========================================================================= -->
+  <div id="unlockModal" class="fixed inset-0 z-[70] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs rounded-3xl bg-[#24150e] border-2 border-yellow-400/65 shadow-2xl p-6 text-center space-y-4">
+      <div class="text-5xl">✨</div>
+      <div>
+        <h2 class="font-display font-extrabold text-lg text-yellow-300">Unlocked!</h2>
+        <p id="unlockModalText" class="text-xs sm:text-sm text-amber-100 mt-1">Baobab Carved Wood is now equipped.</p>
+      </div>
+      <button data-close="unlockModal" class="touch-btn w-full rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-stone-950 font-extrabold text-sm shadow-lg">
+        Awesome!
+      </button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * =========================================================================
+     * FIREBASE CONFIG FOR GITHUB PAGES (PASTE YOUR FREE SPARK PLAN KEYS HERE)
+     * =========================================================================
+     * Leave as-is when previewing in Canvas (auto-detected). When hosting as
+     * index.html on GitHub Pages, paste your Firebase Web App config below:
+     */
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    /**
+     * =========================================================================
+     * PAYSTACK PAYMENT PAGE LINKS (CREATOR CONFIGURATION)
+     * =========================================================================
+     */
+    const PAYSTACK_LINKS = {
+      // Boards
+      baobab_wood: "",
+      sunset_slate: "",
+      ndebele_art: "",
+      obsidian_gold: "",
+      // Stones
+      marula_seeds: "",
+      crimson_jasper: "",
+      malachite_gems: "",
+      royal_gold: ""
+    };
+
+    /**
+     * Fallback Support / Creator Unlock Codes (case-insensitive).
+     * Give a buyer the matching code if their internet drops after Paystack payment.
+     */
+    const SUPPORT_CODES = {
+      "MORUBA-BAOBAB": "baobab_wood",
+      "MORUBA-SLATE": "sunset_slate",
+      "MORUBA-NDEBELE": "ndebele_art",
+      "MORUBA-GOLD": "obsidian_gold",
+      "MORUBA-MARULA": "marula_seeds",
+      "MORUBA-JASPER": "crimson_jasper",
+      "MORUBA-MALACHITE": "malachite_gems",
+      "MORUBA-NUGGETS": "royal_gold"
+    };
+
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CATALOG: BOARDS (High Card Cost) & STONES (Lower Card Cost)
+      // =========================================================================
+      const BOARDS = [
+        {
+          id: 'red_clay',
+          type: 'board',
+          name: 'Red Clay Earth',
+          cards: 0,
+          price: 0,
+          desc: 'Warm carved Limpopo red-brown clay earth.',
+          swatch: 'linear-gradient(135deg, #7c4228, #3b1c0f)'
+        },
+        {
+          id: 'baobab_wood',
+          type: 'board',
+          name: 'Baobab Carved Wood',
+          cards: 55,
+          price: 25,
+          desc: 'Deep polished baobab timber grain & warm brass trim.',
+          swatch: 'linear-gradient(135deg, #5e3416, #241106)'
+        },
+        {
+          id: 'sunset_slate',
+          type: 'board',
+          name: 'Limpopo Sunset Slate',
+          cards: 80,
+          price: 30,
+          desc: 'Twilight charcoal slate with burnt-orange sunset glow.',
+          swatch: 'linear-gradient(135deg, #2d2a3d, #fb923c)'
+        },
+        {
+          id: 'ndebele_art',
+          type: 'board',
+          name: 'Ndebele Heritage Art',
+          cards: 110,
+          price: 35,
+          desc: 'Carved ebony framed with vibrant geometric Ndebele accents.',
+          swatch: 'linear-gradient(135deg, #1b1918 35%, #ef4444 60%, #facc15 80%, #38bdf8 100%)'
+        },
+        {
+          id: 'obsidian_gold',
+          type: 'board',
+          name: 'Royal Obsidian & Gold',
+          cards: 150,
+          price: 45,
+          desc: 'Matte volcanic obsidian stone with shimmering gold pit rings.',
+          swatch: 'linear-gradient(135deg, #1c1b1a 45%, #fde047 100%)'
+        }
+      ];
+
+      const STONES = [
+        {
+          id: 'river_pebbles',
+          type: 'stone',
+          name: 'River Pebbles',
+          cards: 0,
+          price: 0,
+          desc: 'Natural smooth slate and warm tan pebbles.',
+          palette: ['#d6c7b2', '#b89f82', '#94a3b8', '#c7b095'],
+          stroke: '#332419',
+          shape: 'pebble'
+        },
+        {
+          id: 'marula_seeds',
+          type: 'stone',
+          name: 'Marula Seeds',
+          cards: 12,
+          price: 10,
+          desc: 'Warm glossy golden-amber marula seeds.',
+          palette: ['#f59e0b', '#d97706', '#fbbf24', '#b45309'],
+          stroke: '#451a03',
+          shape: 'seed'
+        },
+        {
+          id: 'crimson_jasper',
+          type: 'stone',
+          name: 'Crimson Jasper',
+          cards: 18,
+          price: 12,
+          desc: 'Rich polished ruby-terracotta stones.',
+          palette: ['#ef4444', '#dc2626', '#fb7185', '#991b1b'],
+          stroke: '#450a0a',
+          shape: 'pebble'
+        },
+        {
+          id: 'malachite_gems',
+          type: 'stone',
+          name: 'Malachite Gems',
+          cards: 25,
+          price: 15,
+          desc: 'Vibrant emerald-banded green gems.',
+          palette: ['#10b981', '#34d399', '#059669', '#6ee7b7'],
+          stroke: '#064e3b',
+          shape: 'gem'
+        },
+        {
+          id: 'royal_gold',
+          type: 'stone',
+          name: 'Royal Gold Nuggets',
+          cards: 35,
+          price: 20,
+          desc: 'Gleaming metallic gold nuggets with highlights.',
+          palette: ['#fde047', '#facc15', '#eab308', '#fef08a'],
+          stroke: '#713f12',
+          shape: 'nugget'
+        }
+      ];
+
+      const DAILY_REWARDS = [2, 3, 4, 5, 6, 8, 15];
+
+      const COMPETITIONS = {
+        kraal_cup: {
+          id: 'kraal_cup',
+          name: 'Village Kraal Cup',
+          subtitle: '3-Round Knockout • Beginner Friendly',
+          roundReward: 2,
+          trophyBonus: 10,
+          rounds: [
+            { title: 'Quarterfinal', opponent: 'Village Youth', ai: 'casual' },
+            { title: 'Semifinal', opponent: 'Kraal Elder', ai: 'medium' },
+            { title: 'Final', opponent: 'Kraal Champion', ai: 'tactical' }
+          ]
+        },
+        chiefs_cup: {
+          id: 'chiefs_cup',
+          name: "Limpopo Chief's Cup",
+          subtitle: '3-Round Pro Knockout • High Stakes',
+          roundReward: 4,
+          trophyBonus: 20,
+          rounds: [
+            { title: 'Quarterfinal', opponent: 'Iron Induna', ai: 'tactical' },
+            { title: 'Semifinal', opponent: 'Highland Master', ai: 'tactical' },
+            { title: 'Final', opponent: 'Paramount Chief', ai: 'tactical' }
+          ]
+        },
+        daily_blitz: {
+          id: 'daily_blitz',
+          name: 'Daily Blitz Challenge',
+          subtitle: 'Once Per Day • 3 Stones/Pit vs Tactical AI',
+          jackpot: 12,
+          opponent: 'Blitz Champion',
+          ai: 'tactical'
+        }
+      };
+
+      // =========================================================================
+      // 2. PERSISTENCE (localStorage: moruba_village_v2)
+      // =========================================================================
+      const STORAGE_KEY = 'moruba_village_v2';
+
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getYesterdayKey() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      const defaultProfile = () => ({
+        cards: 0,
+        nickname: 'VillagePlayer',
+        unlockedBoards: ['red_clay'],
+        unlockedStones: ['river_pebbles'],
+        equippedBoard: 'red_clay',
+        equippedStone: 'river_pebbles',
+        dailyStreak: 0,
+        lastClaimDate: '',
+        questsDate: getTodayKey(),
+        quests: {
+          win1: { progress: 0, target: 1, reward: 3, claimed: false, label: 'Win 1 Match' },
+          cap12: { progress: 0, target: 12, reward: 4, claimed: false, label: 'Capture 12 Stones Today' },
+          comp1: { progress: 0, target: 1, reward: 3, claimed: false, label: 'Play a Competition or Online Match' }
+        },
+        compProgress: {
+          kraal_cup: 0,
+          chiefs_cup: 0,
+          daily_blitz_date: ''
+        },
+        lifetimeWins: 0,
+        seenOnboarding: false
+      });
+
+      let profile = defaultProfile();
+
+      function loadProfile() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            profile = {
+              ...defaultProfile(),
+              ...parsed,
+              unlockedBoards: Array.from(new Set(['red_clay', ...(parsed.unlockedBoards || [])])),
+              unlockedStones: Array.from(new Set(['river_pebbles', ...(parsed.unlockedStones || [])])),
+              compProgress: { ...defaultProfile().compProgress, ...(parsed.compProgress || {}) }
+            };
+          }
+        } catch (e) {
+          profile = defaultProfile();
+        }
+        checkDailyReset();
+      }
+
+      function checkDailyReset() {
+        const today = getTodayKey();
+        if (profile.questsDate !== today) {
+          profile.questsDate = today;
+          profile.quests = defaultProfile().quests;
+          saveProfile();
+        }
+      }
+
+      function saveProfile() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 3. WEB AUDIO SYNTHESIZER
+      // =========================================================================
+      const Sound = {
+        ctx: null,
+        muted: false,
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        clack(boost = 0) {
+          if (this.muted) return;
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(255 + Math.random() * 50 + boost, now);
+          osc.frequency.exponentialRampToValueAtTime(92, now + 0.045);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        },
+        capture() {
+          if (this.muted) return;
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          [340, 460, 680].forEach((f, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now + i * 0.055);
+            gain.gain.setValueAtTime(0.18, now + i * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.22);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + i * 0.055);
+            osc.stop(now + i * 0.055 + 0.24);
+          });
+        },
+        fanfare() {
+          if (this.muted) return;
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.085);
+            gain.gain.setValueAtTime(0.2, now + i * 0.085);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.34);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + i * 0.085);
+            osc.stop(now + i * 0.085 + 0.35);
+          });
+        }
+      };
+
+      // =========================================================================
+      // 4. CONFETTI & FLOATING CALLOUTS
+      // =========================================================================
+      function launchConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#facc15', '#fb923c', '#34d399', '#38bdf8', '#f472b6'];
+        const parts = Array.from({ length: 80 }, () => ({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 0.85) * 12,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 6.28,
+          vRot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        }));
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          for (const p of parts) {
+            if (p.life <= 0) continue;
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.26;
+            p.rot += p.vRot;
+            p.life -= 0.015;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+          if (alive) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function showFloatingCallout(text, colorClass = 'text-yellow-300') {
+        const el = document.createElement('div');
+        el.className = `floating-callout px-4 py-1.5 rounded-full bg-black/80 border border-amber-400/50 font-extrabold text-sm sm:text-base shadow-2xl ${colorClass}`;
+        el.textContent = text;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1150);
+      }
+
+      // =========================================================================
+      // 5. GAME STATE & CORE MORUBA ENGINE
+      // =========================================================================
+      const config = {
+        cols: 8,
+        stones: 2,
+        capture: 'both', // 'both' | 'inner'
+        freePick: false,
+        mode: 'tactical' // 'casual' | 'medium' | 'tactical' | 'pvp'
+      };
+
+      const state = {
+        board: [],
+        currentPlayer: 1,
+        captured: { 1: 0, 2: 0 },
+        animating: false,
+        gameOver: false,
+        awaitingFreePick: false,
+        activeComp: null, // { id, roundIndex, opponentName, ai }
+        online: null, // { roomId, myPlayer: 1|2, hostName, guestName, moveCount, lastReactionTs, rematchVotes: {} }
+        shopTab: 'boards',
+        pendingCheckoutItem: null
+      };
+
+      // =========================================================================
+      // 5B. FIREBASE CLOUD FIRESTORE INITIALIZATION & ONLINE STATE
+      // =========================================================================
+      const fb = {
+        ready: false,
+        db: null,
+        auth: null,
+        user: null,
+        roomsCol: null,
+        unsubPublic: null,
+        unsubRoom: null
+      };
+
+      async function initFirebase() {
+        try {
+          let fbConfig = null;
+          let isCanvasEnv = false;
+
+          if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            fbConfig = JSON.parse(__firebase_config);
+            isCanvasEnv = true;
+          } else if (CUSTOM_FIREBASE_CONFIG.apiKey && !CUSTOM_FIREBASE_CONFIG.apiKey.includes('YOUR_')) {
+            fbConfig = CUSTOM_FIREBASE_CONFIG;
+          }
+
+          if (!fbConfig) {
+            document.getElementById('firebaseSetupBanner').classList.remove('hidden');
+            document.getElementById('onlineConnText').textContent = 'Offline Mode — Paste Firebase config to enable online play';
+            document.getElementById('onlineStatusDot').className = 'absolute top-1.5 right-2 sm:right-5 w-2 h-2 rounded-full bg-amber-400';
+            document.getElementById('btnCreateRoom').disabled = true;
+            document.getElementById('btnJoinCode').disabled = true;
+            return;
+          }
+
+          const app = initializeApp(fbConfig);
+          fb.db = getFirestore(app);
+          fb.auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(fb.auth, __initial_auth_token);
+            fb.user = cred.user;
+          } else {
+            const cred = await signInAnonymously(fb.auth);
+            fb.user = cred.user;
+          }
+
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+          fb.roomsCol = isCanvasEnv
+            ? collection(fb.db, 'artifacts', appId, 'public', 'data', 'moruba_rooms')
+            : collection(fb.db, 'moruba_rooms');
+
+          fb.ready = true;
+          document.getElementById('onlineConnText').textContent = 'Connected • Ready for Live Matches';
+          document.getElementById('onlineStatusDot').className = 'absolute top-1.5 right-2 sm:right-5 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]';
+          subscribePublicRooms();
+
+          // Auto-join if ?room=MRB-XXX is in URL
+          const params = new URLSearchParams(window.location.search);
+          const roomParam = params.get('room');
+          if (roomParam) {
+            document.getElementById('joinCodeInput').value = roomParam.toUpperCase();
+            document.getElementById('onlineModal').classList.remove('hidden');
+            joinRoomByCode(roomParam.toUpperCase());
+          }
+        } catch (err) {
+          console.error('Firebase init error:', err);
+          document.getElementById('onlineConnText').textContent = 'Connection failed — check Firebase rules/config';
+          document.getElementById('onlineStatusDot').className = 'absolute top-1.5 right-2 sm:right-5 w-2 h-2 rounded-full bg-red-500';
+        }
+      }
+
+      function getRoomDocRef(roomId) {
+        return doc(fb.roomsCol, roomId);
+      }
+
+      function generateRoomCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = 'MRB-';
+        for (let i = 0; i < 3; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        return code;
+      }
+
+      function subscribePublicRooms() {
+        if (!fb.ready || !fb.user) return;
+        if (fb.unsubPublic) fb.unsubPublic();
+        fb.unsubPublic = onSnapshot(fb.roomsCol, (snap) => {
+          const waiting = [];
+          snap.forEach(d => {
+            const data = d.data();
+            if (data.isPublic && data.status === 'waiting' && data.hostUid !== fb.user.uid) {
+              waiting.push({ id: d.id, ...data });
+            }
+          });
+          waiting.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderPublicRooms(waiting);
+        }, (err) => {
+          console.error('Public rooms listener error:', err);
+        });
+      }
+
+      function renderPublicRooms(rooms) {
+        document.getElementById('publicRoomsCount').textContent = `${rooms.length} waiting`;
+        const list = document.getElementById('publicRoomsList');
+        if (!rooms.length) {
+          list.innerHTML = `<div class="rounded-xl p-3 bg-stone-950/50 border border-white/10 text-center text-xs text-stone-400">No public rooms waiting right now. Create one above!</div>`;
+          return;
+        }
+        list.innerHTML = rooms.map(r => `
+          <div class="rounded-xl p-2.5 bg-stone-950/80 border border-emerald-400/25 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-emerald-200 truncate">${r.hostName || 'Player'} <span class="text-amber-300 font-mono">(${r.id})</span></div>
+              <div class="text-[10px] text-stone-400">4×${r.cols || 8} • ${r.stones || 2} stones • ${r.capture === 'inner' ? 'Inner Only' : 'Inner+Outer'}</div>
+            </div>
+            <button data-join-public="${r.id}" class="touch-btn px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white shrink-0">Join</button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-join-public]').forEach(btn => {
+          btn.addEventListener('click', () => joinRoomByCode(btn.dataset.joinPublic));
+        });
+      }
+
+      async function createOnlineRoom() {
+        if (!fb.ready || !fb.user) return;
+        const roomId = generateRoomCode();
+        const isPublic = document.getElementById('chkPublicRoom').checked;
+        const initBoard = Array.from({ length: 4 }, () => Array(config.cols).fill(config.stones));
+
+        const roomData = {
+          roomId,
+          status: 'waiting',
+          isPublic,
+          hostUid: fb.user.uid,
+          hostName: profile.nickname || 'Host',
+          guestUid: '',
+          guestName: '',
+          cols: config.cols,
+          stones: config.stones,
+          capture: config.capture,
+          freePick: config.freePick,
+          boardJson: JSON.stringify(initBoard),
+          currentPlayer: 1,
+          captured1: 0,
+          captured2: 0,
+          moveCount: 0,
+          winner: 0,
+          winReason: '',
+          rematch1: false,
+          rematch2: false,
+          reactionText: '',
+          reactionFrom: '',
+          reactionTs: 0,
+          createdAt: Date.now()
+        };
+
+        await setDoc(getRoomDocRef(roomId), roomData);
+        document.getElementById('waitingRoomCode').textContent = roomId;
+        document.getElementById('waitingRoomCard').classList.remove('hidden');
+        document.getElementById('onlineLobbyControls').classList.add('hidden');
+
+        state.online = { roomId, myPlayer: 1, hostName: roomData.hostName, guestName: '', moveCount: 0, lastReactionTs: 0, awardedMatch: false };
+        subscribeToRoom(roomId);
+      }
+
+      async function joinRoomByCode(rawCode) {
+        if (!fb.ready || !fb.user) return;
+        const roomId = rawCode.trim().toUpperCase();
+        const errEl = document.getElementById('joinErrorMsg');
+        errEl.classList.add('hidden');
+        if (!roomId) return;
+
+        try {
+          const ref = getRoomDocRef(roomId);
+          const snap = await getDoc(ref);
+          if (!snap.exists()) {
+            errEl.textContent = `Room "${roomId}" not found.`;
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const data = snap.data();
+          if (data.status !== 'waiting' && data.guestUid !== fb.user.uid && data.hostUid !== fb.user.uid) {
+            errEl.textContent = `Room "${roomId}" is already full.`;
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          let myPlayer = 2;
+          if (data.hostUid === fb.user.uid) {
+            myPlayer = 1;
+          } else {
+            await updateDoc(ref, {
+              guestUid: fb.user.uid,
+              guestName: profile.nickname || 'Guest',
+              status: 'playing'
+            });
+          }
+
+          state.online = {
+            roomId,
+            myPlayer,
+            hostName: data.hostName || 'Host',
+            guestName: myPlayer === 2 ? (profile.nickname || 'Guest') : (data.guestName || 'Guest'),
+            moveCount: data.moveCount || 0,
+            lastReactionTs: data.reactionTs || 0,
+            awardedMatch: false
+          };
+          subscribeToRoom(roomId);
+        } catch (e) {
+          errEl.textContent = 'Could not join room. Check your connection.';
+          errEl.classList.remove('hidden');
+        }
+      }
+
+      function subscribeToRoom(roomId) {
+        if (fb.unsubRoom) fb.unsubRoom();
+        fb.unsubRoom = onSnapshot(getRoomDocRef(roomId), (snap) => {
+          if (!snap.exists()) {
+            leaveOnlineRoom(false);
+            showFloatingCallout('Room closed', 'text-red-300');
+            return;
+          }
+          const data = snap.data();
+          if (!state.online || state.online.roomId !== roomId) return;
+
+          // Reaction toast
+          if (data.reactionTs && data.reactionTs > state.online.lastReactionTs) {
+            state.online.lastReactionTs = data.reactionTs;
+            showFloatingCallout(`${data.reactionFrom}: ${data.reactionText}`, 'text-emerald-200');
+          }
+
+          if (data.status === 'waiting') return;
+
+          // Match started or updated!
+          document.getElementById('onlineModal').classList.add('hidden');
+          document.getElementById('waitingRoomCard').classList.add('hidden');
+          document.getElementById('onlineLobbyControls').classList.remove('hidden');
+
+          state.activeComp = null;
+          config.cols = data.cols || 8;
+          config.stones = data.stones || 2;
+          config.capture = data.capture || 'both';
+          config.freePick = !!data.freePick;
+
+          state.online.hostName = data.hostName || 'Host';
+          state.online.guestName = data.guestName || 'Guest';
+          state.online.moveCount = data.moveCount || 0;
+
+          // Handle Rematch reset
+          if (data.status === 'playing' && state.gameOver) {
+            state.gameOver = false;
+            state.online.awardedMatch = false;
+            document.getElementById('victoryModal').classList.add('hidden');
+          }
+
+          // Sync board if not currently animating our own local move
+          if (!state.animating) {
+            state.board = JSON.parse(data.boardJson);
+            state.currentPlayer = data.currentPlayer;
+            state.captured = { 1: data.captured1 || 0, 2: data.captured2 || 0 };
+            if (dom.rows[0].children.length !== config.cols) buildBoardDOM();
+            updateOnlineChrome();
+            renderBoard();
+          }
+
+          if (data.status === 'finished' && !state.gameOver) {
+            state.gameOver = true;
+            state.board = JSON.parse(data.boardJson);
+            state.captured = { 1: data.captured1 || 0, 2: data.captured2 || 0 };
+            renderBoard();
+            handleMatchEnd(data.winner, data.winReason || 'Match finished.');
+          } else if (data.status === 'finished' && data.rematch1 && data.rematch2 && state.online.myPlayer === 1) {
+            // Host resets the room for Rematch
+            const freshBoard = Array.from({ length: 4 }, () => Array(config.cols).fill(config.stones));
+            updateDoc(getRoomDocRef(roomId), {
+              status: 'playing',
+              boardJson: JSON.stringify(freshBoard),
+              currentPlayer: 1,
+              captured1: 0,
+              captured2: 0,
+              moveCount: 0,
+              winner: 0,
+              winReason: '',
+              rematch1: false,
+              rematch2: false
+            });
+          }
+        }, (err) => {
+          console.error('Room snapshot error:', err);
+        });
+      }
+
+      function updateOnlineChrome() {
+        if (!state.online) {
+          document.getElementById('onlineMatchBar').classList.add('hidden');
+          return;
+        }
+        document.getElementById('onlineMatchBar').classList.remove('hidden');
+        document.getElementById('onlineRoomLabel').textContent = `Room ${state.online.roomId} • Move ${state.online.moveCount}`;
+        const myName = state.online.myPlayer === 1 ? state.online.hostName : state.online.guestName;
+        const oppName = state.online.myPlayer === 1 ? state.online.guestName : state.online.hostName;
+        dom.p1Name.textContent = `${myName} (You)`;
+        dom.p2Name.textContent = oppName;
+        dom.modeSubtitle.textContent = `4×${config.cols} • Online Match`;
+
+        if (!state.gameOver) {
+          setStatus(state.currentPlayer === state.online.myPlayer
+            ? 'Your Turn — tap a glowing pit on your bottom 2 rows.'
+            : `Waiting for ${oppName}'s move...`);
+        }
+      }
+
+      async function leaveOnlineRoom(deleteIfWaiting = true) {
+        if (fb.unsubRoom) { fb.unsubRoom(); fb.unsubRoom = null; }
+        if (deleteIfWaiting && state.online && state.online.myPlayer === 1 && fb.ready) {
+          try { await deleteDoc(getRoomDocRef(state.online.roomId)); } catch (e) {}
+        }
+        state.online = null;
+        document.getElementById('onlineMatchBar').classList.add('hidden');
+        document.getElementById('waitingRoomCard').classList.add('hidden');
+        document.getElementById('onlineLobbyControls').classList.remove('hidden');
+      }
+
+      function getInviteURL(roomId) {
+        return `${window.location.href.split('?')[0]}?room=${encodeURIComponent(roomId)}`;
+      }
+
+      // Perspective mapping: Guest (Player 2) sees the board rotated 180° so their 2 rows are at the bottom
+      function displayToCanonical(dr, dc) {
+        if (state.online && state.online.myPlayer === 2) {
+          return { r: 3 - dr, c: config.cols - 1 - dc };
+        }
+        return { r: dr, c: dc };
+      }
+
+      function canonicalToDisplay(r, c) {
+        if (state.online && state.online.myPlayer === 2) {
+          return { dr: 3 - r, dc: config.cols - 1 - c };
+        }
+        return { dr: r, dc: c };
+      }
+
+      const STONE_LAYOUTS = [
+        [50, 50], [34, 42], [66, 44], [46, 66], [62, 64],
+        [32, 62], [50, 30], [72, 54], [28, 48], [52, 52],
+        [38, 32], [64, 34]
+      ];
+
+      /**
+       * Strict counter-clockwise sowing strictly within each player's own 2 rows:
+       * Player 1 (bottom): Row 3 Left->Right (0 -> N-1), wraps up to Row 2 (N-1 -> 0), wraps down to Row 3 (0).
+       * Player 2 (top): Row 0 Right->Left (N-1 -> 0), wraps down to Row 1 (0 -> N-1), wraps up to Row 0 (N-1).
+       */
+      function getNextPit(player, r, c, cols = config.cols) {
+        if (player === 1) {
+          if (r === 3) return c < cols - 1 ? { r: 3, c: c + 1 } : { r: 2, c: cols - 1 };
+          return c > 0 ? { r: 2, c: c - 1 } : { r: 3, c: 0 };
+        } else {
+          if (r === 0) return c > 0 ? { r: 0, c: c - 1 } : { r: 1, c: 0 };
+          return c < cols - 1 ? { r: 1, c: c + 1 } : { r: 0, c: cols - 1 };
+        }
+      }
+
+      function getPlayerRows(player) {
+        return player === 1 ? [2, 3] : [0, 1];
+      }
+
+      function getInnerRow(player) {
+        return player === 1 ? 2 : 1;
+      }
+
+      function countPlayerStones(board, player) {
+        let total = 0;
+        for (const r of getPlayerRows(player)) {
+          for (let c = 0; c < board[r].length; c++) total += board[r][c];
+        }
+        return total;
+      }
+
+      function getLegalMoves(board, player) {
+        const rows = getPlayerRows(player);
+        const cols = board[0].length;
+        const multi = [];
+        const singleToEmpty = [];
+        const singleAny = [];
+
+        for (const r of rows) {
+          for (let c = 0; c < cols; c++) {
+            const count = board[r][c];
+            if (count >= 2) {
+              multi.push({ r, c });
+            } else if (count === 1) {
+              singleAny.push({ r, c });
+              const next = getNextPit(player, r, c, cols);
+              if (board[next.r][next.c] === 0) singleToEmpty.push({ r, c });
+            }
+          }
+        }
+        if (multi.length > 0) return multi;
+        if (singleToEmpty.length > 0) return singleToEmpty;
+        return singleAny;
+      }
+
+      // =========================================================================
+      // 6. DOM & RENDERING
+      // =========================================================================
+      const dom = {
+        rows: [
+          document.getElementById('row-0'),
+          document.getElementById('row-1'),
+          document.getElementById('row-2'),
+          document.getElementById('row-3')
+        ],
+        hudCardCount: document.getElementById('hudCardCount'),
+        hudStreakCount: document.getElementById('hudStreakCount'),
+        dailyNotifDot: document.getElementById('dailyNotifDot'),
+        modeSubtitle: document.getElementById('modeSubtitle'),
+        compBanner: document.getElementById('compBanner'),
+        compBannerText: document.getElementById('compBannerText'),
+        statusBanner: document.getElementById('statusBanner'),
+        p1Name: document.getElementById('p1Name'),
+        p2Name: document.getElementById('p2Name'),
+        p1BoardCount: document.getElementById('p1BoardCount'),
+        p2BoardCount: document.getElementById('p2BoardCount'),
+        p1CapturedCount: document.getElementById('p1CapturedCount'),
+        p2CapturedCount: document.getElementById('p2CapturedCount'),
+        turnDotP1: document.getElementById('turnDotP1'),
+        turnDotP2: document.getElementById('turnDotP2'),
+        p1TurnTag: document.getElementById('p1TurnTag'),
+        p2TurnTag: document.getElementById('p2TurnTag'),
+        equippedSummary: document.getElementById('equippedSummary')
+      };
+
+      function getEquippedStoneObj() {
+        return STONES.find(s => s.id === profile.equippedStone) || STONES[0];
+      }
+
+      function getEquippedBoardObj() {
+        return BOARDS.find(b => b.id === profile.equippedBoard) || BOARDS[0];
+      }
+
+      function updateHUD() {
+        dom.hudCardCount.textContent = profile.cards;
+        dom.hudStreakCount.textContent = profile.dailyStreak;
+        document.getElementById('shopCardBalance').textContent = `🃏 ${profile.cards} Cards`;
+
+        const unclaimedDaily = profile.lastClaimDate !== getTodayKey();
+        const unclaimedQuest = Object.values(profile.quests).some(q => !q.claimed && q.progress >= q.target);
+        dom.dailyNotifDot.classList.toggle('hidden', !(unclaimedDaily || unclaimedQuest));
+
+        const bObj = getEquippedBoardObj();
+        const sObj = getEquippedStoneObj();
+        document.body.setAttribute('data-board', bObj.id);
+        dom.equippedSummary.textContent = `${bObj.name} • ${sObj.name}`;
+      }
+
+      function setStatus(msg) {
+        dom.statusBanner.textContent = msg;
+      }
+
+      function buildBoardDOM() {
+        document.documentElement.style.setProperty('--cols', config.cols);
+        for (let dr = 0; dr < 4; dr++) {
+          dom.rows[dr].innerHTML = '';
+          for (let dc = 0; dc < config.cols; dc++) {
+            const pit = document.createElement('button');
+            pit.type = 'button';
+            pit.className = 'pit';
+            pit.addEventListener('click', () => {
+              const { r, c } = displayToCanonical(dr, dc);
+              handlePitClick(r, c);
+            });
+            dom.rows[dr].appendChild(pit);
+          }
+        }
+      }
+
+      function renderStonesSVG(count) {
+        if (count <= 0) return '';
+        const stone = getEquippedStoneObj();
+        const visible = Math.min(count, STONE_LAYOUTS.length);
+        const radius = visible <= 3 ? 16 : visible <= 6 ? 13 : 11;
+        let shapes = '';
+
+        for (let i = 0; i < visible; i++) {
+          const [cx, cy] = STONE_LAYOUTS[i];
+          const fill = stone.palette[i % stone.palette.length];
+          const stroke = stone.stroke;
+
+          if (stone.shape === 'gem') {
+            const pts = `${cx},${cy - radius} ${cx + radius * 0.9},${cy} ${cx},${cy + radius} ${cx - radius * 0.9},${cy}`;
+            shapes += `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+                       <circle cx="${cx - 3}" cy="${cy - 3}" r="${radius * 0.25}" fill="rgba(255,255,255,0.65)" />`;
+          } else if (stone.shape === 'seed') {
+            shapes += `<ellipse cx="${cx}" cy="${cy}" rx="${radius * 1.1}" ry="${radius * 0.76}" transform="rotate(${(i * 35) % 180} ${cx} ${cy})" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+                       <circle cx="${cx - radius * 0.25}" cy="${cy - radius * 0.2}" r="${radius * 0.24}" fill="rgba(255,255,255,0.48)" />`;
+          } else if (stone.shape === 'nugget') {
+            shapes += `<rect x="${cx - radius * 0.85}" y="${cy - radius * 0.78}" width="${radius * 1.7}" height="${radius * 1.56}" rx="${radius * 0.55}" transform="rotate(${(i * 27) % 90} ${cx} ${cy})" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+                       <circle cx="${cx - radius * 0.22}" cy="${cy - radius * 0.22}" r="${radius * 0.28}" fill="rgba(255,255,255,0.65)" />`;
+          } else {
+            shapes += `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="2.1" />
+                       <circle cx="${cx - radius * 0.28}" cy="${cy - radius * 0.28}" r="${radius * 0.34}" fill="rgba(255,255,255,0.42)" />`;
+          }
+        }
+        return `<svg class="stones-svg" viewBox="0 0 100 100" aria-hidden="true">${shapes}</svg>`;
+      }
+
+      function getPitEl(r, c) {
+        const { dr, dc } = canonicalToDisplay(r, c);
+        return dom.rows[dr]?.children[dc] || null;
+      }
+
+      function renderBoard(activeHand = null) {
+        if (!state.board.length) return;
+        const myP = state.online ? state.online.myPlayer : 1;
+        const oppP = myP === 1 ? 2 : 1;
+
+        const isHumanTurn = !state.animating && !state.gameOver && (
+          state.online
+            ? state.currentPlayer === myP
+            : (state.currentPlayer === 1 || (!state.activeComp && config.mode === 'pvp'))
+        );
+
+        const legal = (isHumanTurn && !state.awaitingFreePick) ? getLegalMoves(state.board, state.currentPlayer) : [];
+        const legalSet = new Set(legal.map(m => `${m.r},${m.c}`));
+
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < config.cols; c++) {
+            const pit = getPitEl(r, c);
+            if (!pit) continue;
+            const count = state.board[r][c];
+            pit.classList.remove('valid-p1', 'valid-p2', 'sowing-active');
+
+            if (state.awaitingFreePick && getPlayerRows(oppP).includes(r) && count > 0) {
+              pit.classList.add('valid-p2');
+            } else if (legalSet.has(`${r},${c}`)) {
+              pit.classList.add(state.currentPlayer === myP ? 'valid-p1' : 'valid-p2');
+            }
+
+            let handHTML = '';
+            if (activeHand && activeHand.r === r && activeHand.c === c) {
+              pit.classList.add('sowing-active');
+              if (activeHand.inHand > 0) handHTML = `<span class="hand-badge">✋ ${activeHand.inHand}</span>`;
+            }
+
+            pit.innerHTML = `
+              ${renderStonesSVG(count)}
+              <span class="pit-badge ${count === 0 ? 'empty' : ''}">${count}</span>
+              ${handHTML}
+            `;
+          }
+        }
+
+        dom.p1BoardCount.textContent = countPlayerStones(state.board, myP);
+        dom.p2BoardCount.textContent = countPlayerStones(state.board, oppP);
+        dom.p1CapturedCount.textContent = state.captured[myP];
+        dom.p2CapturedCount.textContent = state.captured[oppP];
+
+        const p1Active = state.currentPlayer === myP && !state.gameOver;
+        const p2Active = state.currentPlayer === oppP && !state.gameOver;
+        dom.p1TurnTag.classList.toggle('hidden', !p1Active);
+        dom.p2TurnTag.classList.toggle('hidden', !p2Active);
+        dom.turnDotP1.className = p1Active
+          ? 'w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b] shrink-0'
+          : 'w-3 h-3 rounded-full bg-amber-400/20 border border-amber-300/30 shrink-0';
+        dom.turnDotP2.className = p2Active
+          ? 'w-3 h-3 rounded-full bg-teal-400 shadow-[0_0_10px_#2dd4bf] shrink-0'
+          : 'w-3 h-3 rounded-full bg-teal-400/20 border border-teal-300/30 shrink-0';
+      }
+
+      // =========================================================================
+      // 7. ANIMATED SOWING, RELAYS & CAPTURES
+      // =========================================================================
+      const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+      async function handlePitClick(r, c) {
+        if (state.animating || state.gameOver) return;
+
+        // Bonus Free Pick capture selection
+        if (state.awaitingFreePick) {
+          const opp = state.currentPlayer === 1 ? 2 : 1;
+          if (getPlayerRows(opp).includes(r) && state.board[r][c] > 0) {
+            const bonus = state.board[r][c];
+            state.board[r][c] = 0;
+            state.captured[state.currentPlayer] += bonus;
+            state.awaitingFreePick = false;
+            Sound.capture();
+            showFloatingCallout(`+${bonus} Bonus Pick!`, 'text-yellow-300');
+            renderBoard();
+            await finishTurn();
+          }
+          return;
+        }
+
+        if (state.online) {
+          if (state.currentPlayer !== state.online.myPlayer) return;
+        } else {
+          const isPvP = !state.activeComp && config.mode === 'pvp';
+          if (state.currentPlayer === 2 && !isPvP) return;
+        }
+
+        const legal = getLegalMoves(state.board, state.currentPlayer);
+        if (!legal.some(m => m.r === r && m.c === c)) return;
+
+        await executeMove(r, c);
+      }
+
+      async function executeMove(startR, startC) {
+        state.animating = true;
+        const player = state.currentPlayer;
+        let r = startR;
+        let c = startC;
+        let inHand = state.board[r][c];
+        state.board[r][c] = 0;
+
+        Sound.clack(40);
+        renderBoard({ r, c, inHand });
+        await sleep(130);
+
+        let steps = 0;
+        let relayCount = 0;
+        const MAX_STEPS = 200;
+
+        while (steps < MAX_STEPS) {
+          while (inHand > 0 && steps < MAX_STEPS) {
+            const next = getNextPit(player, r, c);
+            r = next.r;
+            c = next.c;
+            state.board[r][c]++;
+            inHand--;
+            steps++;
+            Sound.clack((steps % 6) * 14);
+            renderBoard({ r, c, inHand });
+            await sleep(130);
+          }
+
+          if (steps >= MAX_STEPS) break;
+
+          // Relay sowing if landing in occupied pit
+          if (state.board[r][c] >= 2) {
+            relayCount++;
+            const pitEl = getPitEl(r, c);
+            if (pitEl) pitEl.classList.add('relay-flash');
+            if (relayCount >= 2) showFloatingCallout(`Relay ×${relayCount}!`, 'text-orange-300');
+            setStatus(`Relay ×${relayCount}! Picking up stones to continue...`);
+            await sleep(240);
+            if (pitEl) pitEl.classList.remove('relay-flash');
+            inHand = state.board[r][c];
+            state.board[r][c] = 0;
+            renderBoard({ r, c, inHand });
+            await sleep(130);
+          } else {
+            break;
+          }
+        }
+
+        // Capture Check: last stone landed in empty pit on player's inner row
+        const innerRow = getInnerRow(player);
+        if (r === innerRow && state.board[r][c] === 1) {
+          const enemyInner = player === 1 ? 1 : 2;
+          const enemyOuter = player === 1 ? 0 : 3;
+          let capturedTotal = 0;
+
+          if (state.board[enemyInner][c] > 0) {
+            capturedTotal += state.board[enemyInner][c];
+            state.board[enemyInner][c] = 0;
+            const elIn = getPitEl(enemyInner, c);
+            if (elIn) elIn.classList.add('capture-flash');
+
+            let elOut = null;
+            if (config.capture === 'both' && state.board[enemyOuter][c] > 0) {
+              capturedTotal += state.board[enemyOuter][c];
+              state.board[enemyOuter][c] = 0;
+              elOut = getPitEl(enemyOuter, c);
+              if (elOut) elOut.classList.add('capture-flash');
+            }
+
+            state.captured[player] += capturedTotal;
+            Sound.capture();
+            showFloatingCallout(`+${capturedTotal} Captured!`, 'text-red-300');
+            setStatus(`${player === 1 ? dom.p1Name.textContent : dom.p2Name.textContent} captured ${capturedTotal} stones!`);
+
+            // Track Daily Quest: Capture 12 Stones Today
+            const myP = state.online ? state.online.myPlayer : 1;
+            if (player === myP) {
+              profile.quests.cap12.progress = Math.min(
+                profile.quests.cap12.target,
+                profile.quests.cap12.progress + capturedTotal
+              );
+              saveProfile();
+              updateHUD();
+            }
+
+            renderBoard();
+            await sleep(420);
+            if (elIn) elIn.classList.remove('capture-flash');
+            if (elOut) elOut.classList.remove('capture-flash');
+
+            // Optional Bonus Free Pick if enabled and opponent still has stones
+            const oppP = player === 1 ? 2 : 1;
+            if (config.freePick && countPlayerStones(state.board, oppP) > 0) {
+              const isHumanActor = state.online ? (player === state.online.myPlayer) : (player === 1 || config.mode === 'pvp');
+              if (isHumanActor) {
+                state.animating = false;
+                state.awaitingFreePick = true;
+                setStatus('Bonus Free Pick! Tap any enemy pit with stones to capture it.');
+                renderBoard();
+                return;
+              }
+            }
+          }
+        }
+
+        state.animating = false;
+        await finishTurn();
+      }
+
+      async function finishTurn() {
+        const nextPlayer = state.currentPlayer === 1 ? 2 : 1;
+        const nextStones = countPlayerStones(state.board, nextPlayer);
+        const nextMoves = getLegalMoves(state.board, nextPlayer);
+        const isWin = nextStones === 0 || nextMoves.length === 0;
+        const winReason = nextStones === 0 ? 'All opponent stones captured!' : 'Opponent has no legal moves left.';
+
+        if (state.online && fb.ready) {
+          const newMoveCount = (state.online.moveCount || 0) + 1;
+          state.online.moveCount = newMoveCount;
+          const payload = {
+            boardJson: JSON.stringify(state.board),
+            currentPlayer: isWin ? state.currentPlayer : nextPlayer,
+            captured1: state.captured[1],
+            captured2: state.captured[2],
+            moveCount: newMoveCount,
+            status: isWin ? 'finished' : 'playing',
+            winner: isWin ? state.currentPlayer : 0,
+            winReason: isWin ? winReason : ''
+          };
+          await updateDoc(getRoomDocRef(state.online.roomId), payload);
+          return;
+        }
+
+        if (isWin) {
+          state.gameOver = true;
+          renderBoard();
+          handleMatchEnd(state.currentPlayer, winReason);
+          return;
+        }
+
+        state.currentPlayer = nextPlayer;
+        renderBoard();
+
+        const isPvP = !state.activeComp && config.mode === 'pvp';
+        if (state.currentPlayer === 2 && !isPvP) {
+          setStatus(`${dom.p2Name.textContent} is thinking...`);
+          setTimeout(runAITurn, 380);
+        } else {
+          setStatus(`${state.currentPlayer === 1 ? dom.p1Name.textContent : dom.p2Name.textContent}'s turn — tap a glowing pit.`);
+        }
+      }
+
+      // =========================================================================
+      // 8. AI OPPONENT (Casual / Medium / Tactical)
+      // =========================================================================
+      function evaluateAIMove(startR, startC) {
+        const sim = state.board.map(row => [...row]);
+        let r = startR, c = startC;
+        let inHand = sim[r][c];
+        sim[r][c] = 0;
+        let steps = 0, relays = 0;
+
+        while (steps < 200) {
+          while (inHand > 0 && steps < 200) {
+            const next = getNextPit(2, r, c);
+            r = next.r; c = next.c;
+            sim[r][c]++;
+            inHand--; steps++;
+          }
+          if (steps >= 200) break;
+          if (sim[r][c] >= 2) {
+            relays++;
+            inHand = sim[r][c];
+            sim[r][c] = 0;
+          } else break;
+        }
+
+        let cap = 0;
+        if (r === 1 && sim[r][c] === 1 && sim[2][c] > 0) {
+          cap += sim[2][c];
+          sim[2][c] = 0;
+          if (config.capture === 'both' && sim[3][c] > 0) {
+            cap += sim[3][c];
+            sim[3][c] = 0;
+          }
+        }
+        const oppMoves = getLegalMoves(sim, 1);
+        return (oppMoves.length === 0 ? 1000 : 0) + cap * 16 + relays * 1.5 + Math.random();
+      }
+
+      async function runAITurn() {
+        if (state.gameOver || state.currentPlayer !== 2) return;
+        const legal = getLegalMoves(state.board, 2);
+        if (!legal.length) return;
+
+        const aiLevel = state.activeComp ? state.activeComp.ai : config.mode;
+        const scored = legal.map(m => ({ ...m, score: evaluateAIMove(m.r, m.c) }));
+        scored.sort((a, b) => b.score - a.score);
+
+        let chosen = scored[0];
+        if (aiLevel === 'casual') {
+          chosen = Math.random() < 0.45 ? scored[0] : legal[Math.floor(Math.random() * legal.length)];
+        } else if (aiLevel === 'medium') {
+          chosen = Math.random() < 0.72 ? scored[0] : scored[Math.min(1, scored.length - 1)];
+        }
+        await executeMove(chosen.r, chosen.c);
+      }
+
+      // =========================================================================
+      // 9. MATCH END, CARD REWARDS & COMPETITION PROGRESSION
+      // =========================================================================
+      function handleMatchEnd(winner, reason) {
+        let cardsEarned = 0;
+        let extraMsg = reason;
+        const myP = state.online ? state.online.myPlayer : 1;
+        const iWon = winner === myP;
+
+        if (state.activeComp || state.online) {
+          profile.quests.comp1.progress = 1;
+        }
+
+        if (state.online) {
+          if (!state.online.awardedMatch) {
+            state.online.awardedMatch = true;
+            cardsEarned = iWon ? 10 : 3;
+            profile.cards += cardsEarned;
+            if (iWon) {
+              profile.lifetimeWins++;
+              profile.quests.win1.progress = 1;
+              Sound.fanfare();
+              launchConfetti();
+            }
+          }
+        } else if (winner === 1) {
+          profile.lifetimeWins++;
+          profile.quests.win1.progress = 1;
+          Sound.fanfare();
+          launchConfetti();
+
+          if (state.activeComp) {
+            const comp = COMPETITIONS[state.activeComp.id];
+            if (comp.id === 'daily_blitz') {
+              if (profile.compProgress.daily_blitz_date !== getTodayKey()) {
+                profile.compProgress.daily_blitz_date = getTodayKey();
+                cardsEarned = comp.jackpot;
+                extraMsg = 'Daily Blitz Champion! Come back tomorrow for a new Blitz.';
+              }
+              state.activeComp = null;
+            } else {
+              cardsEarned += comp.roundReward;
+              const nextRound = state.activeComp.roundIndex + 1;
+              if (nextRound >= comp.rounds.length) {
+                cardsEarned += comp.trophyBonus;
+                profile.compProgress[comp.id] = 0;
+                extraMsg = `🏆 You won the ${comp.name} Trophy! (+${comp.trophyBonus} Bonus Cards)`;
+                state.activeComp = null;
+              } else {
+                profile.compProgress[comp.id] = nextRound;
+                extraMsg = `Round won! Advancing to ${comp.rounds[nextRound].title}.`;
+              }
+            }
+          } else if (config.mode !== 'pvp') {
+            cardsEarned = 1;
+          }
+
+          if (cardsEarned > 0) profile.cards += cardsEarned;
+        } else {
+          if (state.activeComp && state.activeComp.id !== 'daily_blitz') {
+            profile.compProgress[state.activeComp.id] = 0;
+            extraMsg = 'Knocked out of the tournament! Try the bracket again.';
+            state.activeComp = null;
+          }
+        }
+
+        saveProfile();
+        updateHUD();
+
+        // Populate Victory Modal
+        document.getElementById('victoryEmoji').textContent = iWon ? '🏆' : '😔';
+        document.getElementById('victoryTitle').textContent = iWon ? 'Victory!' : `${dom.p2Name.textContent} Wins`;
+        document.getElementById('victoryReason').textContent = extraMsg;
+        document.getElementById('statP1Cap').textContent = state.captured[myP];
+        document.getElementById('statP2Cap').textContent = state.captured[myP === 1 ? 2 : 1];
+
+        const rewardBox = document.getElementById('rewardBox');
+        if (cardsEarned > 0) {
+          rewardBox.classList.remove('hidden');
+          document.getElementById('rewardCardsText').textContent = `+${cardsEarned} 🃏 Cards`;
+        } else {
+          rewardBox.classList.add('hidden');
+        }
+
+        const primaryBtn = document.getElementById('btnVictoryPrimary');
+        if (state.online) {
+          primaryBtn.textContent = '🔄 Vote Rematch';
+        } else if (state.activeComp) {
+          primaryBtn.textContent = 'Next Round ⟶';
+        } else {
+          primaryBtn.textContent = 'Play Again';
+        }
+
+        document.getElementById('victoryModal').classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // 10. COMPETITIONS UI
+      // =========================================================================
+      function renderCompetitions() {
+        const container = document.getElementById('compList');
+        container.innerHTML = '';
+
+        // 1 & 2: Knockout Cups
+        ['kraal_cup', 'chiefs_cup'].forEach(id => {
+          const comp = COMPETITIONS[id];
+          const progress = profile.compProgress[id] || 0;
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl p-4 bg-stone-950/75 border border-amber-400/25 space-y-3';
+
+          const bracketHTML = comp.rounds.map((rd, idx) => {
+            const done = idx < progress;
+            const current = idx === progress;
+            return `
+              <div class="flex-1 rounded-xl p-2 text-center border ${done ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200' : current ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-stone-900/70 border-stone-700 text-stone-500'}">
+                <div class="text-[10px] font-bold uppercase">${rd.title}</div>
+                <div class="text-[10px] truncate">${done ? '✓ Won' : rd.opponent}</div>
+              </div>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-sm sm:text-base text-yellow-200">${comp.name}</h3>
+                <p class="text-[11px] text-stone-400">${comp.subtitle}</p>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/35 text-[11px] font-extrabold text-yellow-300 shrink-0">
+                +${comp.roundReward}/rd • +${comp.trophyBonus} 🏆
+              </span>
+            </div>
+            <div class="flex gap-1.5">${bracketHTML}</div>
+            <button data-start-comp="${id}" class="touch-btn w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-extrabold text-xs sm:text-sm transition">
+              ${progress > 0 ? `Continue Round ${progress + 1}/3` : 'Enter Tournament'}
+            </button>
+          `;
+          container.appendChild(card);
+        });
+
+        // 3: Daily Blitz Challenge
+        const blitz = COMPETITIONS.daily_blitz;
+        const blitzDone = profile.compProgress.daily_blitz_date === getTodayKey();
+        const blitzCard = document.createElement('div');
+        blitzCard.className = 'rounded-2xl p-4 bg-gradient-to-br from-orange-950/60 to-stone-950 border border-orange-400/35 space-y-3';
+        blitzCard.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-orange-200">⚡ ${blitz.name}</h3>
+              <p class="text-[11px] text-stone-300">${blitz.subtitle}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-yellow-400/20 border border-yellow-400/45 text-xs font-extrabold text-yellow-300 shrink-0">
+              +${blitz.jackpot} 🃏
+            </span>
+          </div>
+          <button data-start-comp="daily_blitz" ${blitzDone ? 'disabled' : ''} class="touch-btn w-full rounded-xl ${blitzDone ? 'bg-stone-800 text-stone-400 cursor-default' : 'bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-stone-950'} font-extrabold text-xs sm:text-sm transition">
+            ${blitzDone ? '✓ Completed Today — Returns at Midnight' : 'Play Daily Blitz'}
+          </button>
+        `;
+        container.appendChild(blitzCard);
+
+        container.querySelectorAll('[data-start-comp]').forEach(btn => {
+          btn.addEventListener('click', () => startCompetition(btn.dataset.startComp));
+        });
+      }
+
+      function startCompetition(compId) {
+        const comp = COMPETITIONS[compId];
+        document.getElementById('compModal').classList.add('hidden');
+
+        if (compId === 'daily_blitz') {
+          state.activeComp = { id: 'daily_blitz', roundIndex: 0, opponentName: comp.opponent, ai: comp.ai };
+          config.cols = 8;
+          config.stones = 3;
+          config.capture = 'both';
+        } else {
+          const roundIdx = profile.compProgress[compId] || 0;
+          const rd = comp.rounds[roundIdx];
+          state.activeComp = { id: compId, roundIndex: roundIdx, opponentName: rd.opponent, ai: rd.ai };
+          config.cols = 8;
+          config.stones = 2;
+          config.capture = 'both';
+        }
+        startNewGame();
+      }
+
+      // =========================================================================
+      // 11. DAILY CHECK-IN & QUESTS UI
+      // =========================================================================
+      function renderDailyModal() {
+        checkDailyReset();
+        const today = getTodayKey();
+        const claimedToday = profile.lastClaimDate === today;
+        const streakDayIndex = claimedToday
+          ? Math.max(0, (profile.dailyStreak - 1) % 7)
+          : (profile.lastClaimDate === getYesterdayKey() ? profile.dailyStreak % 7 : 0);
+
+        document.getElementById('dailyStreakPill').textContent = `🔥 Streak: ${profile.dailyStreak} Day${profile.dailyStreak === 1 ? '' : 's'}`;
+
+        const grid = document.getElementById('streakGrid');
+        grid.innerHTML = '';
+        DAILY_REWARDS.forEach((amt, idx) => {
+          const isPast = claimedToday ? idx <= streakDayIndex : idx < streakDayIndex;
+          const isCurrent = !claimedToday && idx === streakDayIndex;
+          const box = document.createElement('div');
+          box.className = `rounded-xl p-2 text-center border ${
+            isCurrent ? 'bg-amber-500/25 border-yellow-400 ring-2 ring-yellow-400/50' :
+            isPast ? 'bg-emerald-500/15 border-emerald-400/40 opacity-75' :
+            'bg-stone-900/70 border-stone-700/70'
+          }`;
+          box.innerHTML = `
+            <div class="text-[10px] font-bold text-stone-300">Day ${idx + 1}</div>
+            <div class="text-sm font-extrabold ${idx === 6 ? 'text-yellow-300' : 'text-amber-200'} my-0.5">${idx === 6 ? '👑' : '🃏'}+${amt}</div>
+            <div class="text-[9px] text-stone-400">${isPast ? '✓' : isCurrent ? 'TODAY' : ''}</div>
+          `;
+          grid.appendChild(box);
+        });
+
+        const claimBtn = document.getElementById('btnClaimDaily');
+        if (claimedToday) {
+          claimBtn.textContent = '✓ Claimed Today — Come Back Tomorrow!';
+          claimBtn.disabled = true;
+        } else {
+          claimBtn.textContent = `Claim Day ${streakDayIndex + 1} Reward (+${DAILY_REWARDS[streakDayIndex]} 🃏 Cards)`;
+          claimBtn.disabled = false;
+        }
+
+        // Render 3 Daily Quests
+        const qList = document.getElementById('questsList');
+        qList.innerHTML = '';
+        Object.entries(profile.quests).forEach(([key, q]) => {
+          const pct = Math.min(100, Math.round((q.progress / q.target) * 100));
+          const ready = !q.claimed && q.progress >= q.target;
+          const row = document.createElement('div');
+          row.className = 'rounded-2xl p-3 bg-stone-950/75 border border-amber-200/15 flex items-center justify-between gap-3';
+          row.innerHTML = `
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between text-xs font-semibold text-amber-100">
+                <span class="truncate">${q.label}</span>
+                <span class="text-amber-300 shrink-0 ml-2">${q.progress}/${q.target}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-stone-800 mt-1.5 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <button data-claim-quest="${key}" ${ready ? '' : 'disabled'} class="touch-btn px-3 rounded-xl text-xs font-extrabold shrink-0 transition ${
+              q.claimed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' :
+              ready ? 'bg-yellow-400 hover:bg-yellow-300 text-stone-950 shadow' :
+              'bg-stone-800 text-stone-400'
+            }">
+              ${q.claimed ? '✓ Done' : `+${q.reward} 🃏`}
+            </button>
+          `;
+          qList.appendChild(row);
+        });
+
+        qList.querySelectorAll('[data-claim-quest]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const q = profile.quests[btn.dataset.claimQuest];
+            if (!q || q.claimed || q.progress < q.target) return;
+            q.claimed = true;
+            profile.cards += q.reward;
+            saveProfile();
+            Sound.fanfare();
+            showFloatingCallout(`+${q.reward} 🃏 Cards!`, 'text-yellow-300');
+            updateHUD();
+            renderDailyModal();
+          });
+        });
+      }
+
+      function claimDailyCheckIn() {
+        const today = getTodayKey();
+        if (profile.lastClaimDate === today) return;
+
+        if (profile.lastClaimDate === getYesterdayKey()) {
+          profile.dailyStreak++;
+        } else {
+          profile.dailyStreak = 1;
+        }
+        profile.lastClaimDate = today;
+        const reward = DAILY_REWARDS[(profile.dailyStreak - 1) % 7];
+        profile.cards += reward;
+        saveProfile();
+        Sound.fanfare();
+        launchConfetti();
+        showFloatingCallout(`+${reward} 🃏 Daily Cards!`, 'text-yellow-300');
+        updateHUD();
+        renderDailyModal();
+      }
+
+      function updateMidnightCountdown() {
+        const now = new Date();
+        const midnight = new Date(now);
+        midnight.setHours(24, 0, 0, 0);
+        const diff = Math.max(0, Math.floor((midnight - now) / 1000));
+        const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+        const s = String(diff % 60).padStart(2, '0');
+        const el = document.getElementById('midnightCountdown');
+        if (el) el.textContent = `${h}:${m}:${s}`;
+      }
+
+      // =========================================================================
+      // 12. SHOP & LOCKER + PAYSTACK CHECKOUT
+      // =========================================================================
+      function renderShop() {
+        const isBoards = state.shopTab === 'boards';
+        const items = isBoards ? BOARDS : STONES;
+        const unlockedList = isBoards ? profile.unlockedBoards : profile.unlockedStones;
+        const equippedId = isBoards ? profile.equippedBoard : profile.equippedStone;
+
+        document.getElementById('tabBoards').className = isBoards
+          ? 'touch-btn rounded-xl bg-amber-500 text-stone-950 font-extrabold text-xs sm:text-sm transition'
+          : 'touch-btn rounded-xl bg-stone-800/80 text-amber-100 font-bold text-xs sm:text-sm transition';
+        document.getElementById('tabStones').className = !isBoards
+          ? 'touch-btn rounded-xl bg-amber-500 text-stone-950 font-extrabold text-xs sm:text-sm transition'
+          : 'touch-btn rounded-xl bg-stone-800/80 text-amber-100 font-bold text-xs sm:text-sm transition';
+
+        const grid = document.getElementById('shopGrid');
+        grid.innerHTML = '';
+
+        items.forEach(item => {
+          const owned = unlockedList.includes(item.id);
+          const equipped = equippedId === item.id;
+          const canAfford = profile.cards >= item.cards;
+          const pct = item.cards > 0 ? Math.min(100, Math.round((profile.cards / item.cards) * 100)) : 100;
+
+          const previewHTML = isBoards
+            ? `<div class="h-12 rounded-xl border border-white/15 shadow-inner flex items-center justify-end px-2.5" style="background:${item.swatch}">
+                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${owned ? 'bg-emerald-500/30 text-emerald-200' : 'bg-black/60 text-yellow-200'}">${owned ? 'OWNED' : `🃏 ${item.cards} or R${item.price}`}</span>
+               </div>`
+            : `<div class="h-12 rounded-xl bg-stone-900 border border-white/15 flex items-center justify-between px-3">
+                 <div class="flex -space-x-1.5">
+                   ${item.palette.slice(0, 4).map(c => `<span class="w-5 h-5 rounded-full border border-black/50 shadow" style="background:${c}"></span>`).join('')}
+                 </div>
+                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${owned ? 'bg-emerald-500/30 text-emerald-200' : 'bg-black/60 text-yellow-200'}">${owned ? 'OWNED' : `🃏 ${item.cards} or R${item.price}`}</span>
+               </div>`;
+
+          let actionsHTML = '';
+          if (owned) {
+            actionsHTML = equipped
+              ? `<button disabled class="touch-btn w-full rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-bold">✓ Equipped</button>`
+              : `<button data-equip="${item.id}" data-type="${item.type}" class="touch-btn w-full rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition">Equip</button>`;
+          } else {
+            actionsHTML = `
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-[10px] text-amber-200/80">
+                  <span>${Math.min(profile.cards, item.cards)} / ${item.cards} Cards</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-stone-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-amber-500 to-yellow-400" style="width:${pct}%"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 pt-1">
+                  <button data-unlock-cards="${item.id}" data-type="${item.type}" ${canAfford ? '' : 'disabled'} class="touch-btn rounded-xl text-[11px] font-extrabold transition ${canAfford ? 'bg-yellow-400 hover:bg-yellow-300 text-stone-950' : 'bg-stone-800 text-stone-500'}">
+                    🃏 ${item.cards}
+                  </button>
+                  <button data-buy-zar="${item.id}" data-type="${item.type}" class="touch-btn rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-[11px] font-extrabold transition">
+                    Buy R${item.price}
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          const card = document.createElement('div');
+          card.className = `rounded-2xl p-3 bg-stone-950/75 border ${equipped ? 'border-amber-400' : 'border-amber-200/15'} flex flex-col justify-between gap-2.5`;
+          card.innerHTML = `
+            <div>
+              ${previewHTML}
+              <h4 class="font-bold text-sm text-amber-100 mt-2">${item.name}</h4>
+              <p class="text-[11px] text-stone-400 leading-snug mt-0.5">${item.desc}</p>
+            </div>
+            ${actionsHTML}
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('[data-equip]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.type === 'board') profile.equippedBoard = btn.dataset.equip;
+            else profile.equippedStone = btn.dataset.equip;
+            saveProfile();
+            updateHUD();
+            renderBoard();
+            renderShop();
+          });
+        });
+
+        grid.querySelectorAll('[data-unlock-cards]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = findItemById(btn.dataset.unlockCards);
+            if (!item || profile.cards < item.cards) return;
+            profile.cards -= item.cards;
+            grantItem(item.id, 'Unlocked with Cards!');
+          });
+        });
+
+        grid.querySelectorAll('[data-buy-zar]').forEach(btn => {
+          btn.addEventListener('click', () => openCheckout(btn.dataset.buyZar));
+        });
+      }
+
+      function findItemById(id) {
+        return BOARDS.find(b => b.id === id) || STONES.find(s => s.id === id) || null;
+      }
+
+      function grantItem(itemId, subtitle = '') {
+        const item = findItemById(itemId);
+        if (!item) return false;
+        if (item.type === 'board') {
+          if (!profile.unlockedBoards.includes(item.id)) profile.unlockedBoards.push(item.id);
+          profile.equippedBoard = item.id;
+        } else {
+          if (!profile.unlockedStones.includes(item.id)) profile.unlockedStones.push(item.id);
+          profile.equippedStone = item.id;
+        }
+        saveProfile();
+        updateHUD();
+        renderBoard();
+        renderShop();
+        Sound.fanfare();
+        launchConfetti();
+        document.getElementById('unlockModalText').textContent = `${item.name} is now unlocked and equipped! ${subtitle}`;
+        document.getElementById('unlockModal').classList.remove('hidden');
+        return true;
+      }
+
+      function openCheckout(itemId) {
+        const item = findItemById(itemId);
+        if (!item) return;
+        state.pendingCheckoutItem = item;
+        document.getElementById('checkoutItemName').textContent = item.name;
+        document.getElementById('checkoutItemPrice').textContent = `R${item.price}`;
+
+        const liveUrl = (PAYSTACK_LINKS[item.id] || '').trim();
+        const btn = document.getElementById('btnPaystackGo');
+        const helper = document.getElementById('checkoutHelperText');
+
+        if (liveUrl.startsWith('http')) {
+          btn.textContent = `Pay Safely with Paystack (R${item.price})`;
+          helper.textContent = 'You will be redirected to Paystack South Africa and automatically returned to unlock your item.';
+        } else {
+          btn.textContent = `Demo Test Unlock — R${item.price}`;
+          helper.innerHTML = 'No Paystack URL set in <code>PAYSTACK_LINKS</code> yet. Tap above to test the instant unlock flow.';
+        }
+        document.getElementById('checkoutModal').classList.remove('hidden');
+      }
+
+      function handleCheckoutConfirm() {
+        const item = state.pendingCheckoutItem;
+        if (!item) return;
+        const liveUrl = (PAYSTACK_LINKS[item.id] || '').trim();
+        document.getElementById('checkoutModal').classList.add('hidden');
+        document.getElementById('shopModal').classList.add('hidden');
+
+        if (liveUrl.startsWith('http')) {
+          window.location.href = liveUrl;
+        } else {
+          grantItem(item.id, '(Demo Test Unlock)');
+        }
+      }
+
+      // =========================================================================
+      // 13. URL PARAMS, RULES SHARING & GAME START
+      // =========================================================================
+      function processURLParams() {
+        const params = new URLSearchParams(window.location.search);
+        const cols = parseInt(params.get('cols'), 10);
+        if ([8, 10, 12].includes(cols)) config.cols = cols;
+        const stones = parseInt(params.get('stones'), 10);
+        if ([2, 3, 4].includes(stones)) config.stones = stones;
+        const cap = params.get('cap');
+        if (['both', 'inner'].includes(cap)) config.capture = cap;
+        const mode = params.get('mode');
+        if (['casual', 'tactical', 'pvp'].includes(mode)) config.mode = mode;
+
+        // Paystack Redirect Auto-Unlock (?unlock=baobab_wood)
+        const unlockId = params.get('unlock');
+        if (unlockId && findItemById(unlockId)) {
+          grantItem(unlockId, '(Paystack Verified)');
+          params.delete('unlock');
+          const clean = params.toString() ? `${window.location.pathname}?${params.toString()}` : window.location.pathname;
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, clean);
+          }
+        }
+      }
+
+      function copyRulesLink() {
+        const base = window.location.href.split('?')[0];
+        const params = new URLSearchParams({
+          cols: config.cols,
+          stones: config.stones,
+          cap: config.capture,
+          mode: config.mode
+        });
+        const temp = document.createElement('textarea');
+        temp.value = `${base}?${params.toString()}`;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showFloatingCallout('🔗 Rules Link Copied!', 'text-emerald-300');
+        } catch (e) {}
+        document.body.removeChild(temp);
+      }
+
+      function startNewGame() {
+        state.board = Array.from({ length: 4 }, () => Array(config.cols).fill(config.stones));
+        state.currentPlayer = 1;
+        state.captured = { 1: 0, 2: 0 };
+        state.animating = false;
+        state.gameOver = false;
+        state.awaitingFreePick = false;
+        document.getElementById('victoryModal').classList.add('hidden');
+        document.getElementById('onlineMatchBar').classList.add('hidden');
+          const comp = COMPETITIONS[state.activeComp.id];
+          dom.compBanner.classList.remove('hidden');
+          if (comp.id === 'daily_blitz') {
+            dom.compBannerText.textContent = `⚡ Daily Blitz Challenge vs ${comp.opponent} (+${comp.jackpot} 🃏)`;
+          } else {
+            const rd = comp.rounds[state.activeComp.roundIndex];
+            dom.compBannerText.textContent = `${comp.name} — Round ${state.activeComp.roundIndex + 1}/3: ${rd.title} vs ${rd.opponent}`;
+          }
+          dom.p1Name.textContent = 'You';
+          dom.p2Name.textContent = state.activeComp.opponentName;
+          dom.modeSubtitle.textContent = `4×${config.cols} • Competition`;
+        } else {
+          dom.compBanner.classList.add('hidden');
+          const label = config.mode === 'pvp' ? '2 Players' : config.mode === 'casual' ? 'Casual AI' : 'Tactical AI';
+          dom.p1Name.textContent = config.mode === 'pvp' ? 'Player 1' : 'You';
+          dom.p2Name.textContent = config.mode === 'pvp' ? 'Player 2' : label;
+          dom.modeSubtitle.textContent = `4×${config.cols} • Quick Match (${label})`;
+        }
+
+        buildBoardDOM();
+        updateHUD();
+        renderBoard();
+        setStatus('Your turn — tap a glowing pit on your bottom 2 rows.');
+      }
+
+      // =========================================================================
+      // 14. EVENT BINDINGS & INIT
+      // =========================================================================
+      function bindEvents() {
+        document.querySelectorAll('[data-close]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById(btn.dataset.close).classList.add('hidden');
+          });
+        });
+
+        document.getElementById('btnMute').addEventListener('click', () => {
+          Sound.muted = !Sound.muted;
+          document.getElementById('btnMute').textContent = Sound.muted ? '🔇' : '🔊';
+        });
+
+        document.getElementById('dismissOnboarding').addEventListener('click', () => {
+          profile.seenOnboarding = true;
+          saveProfile();
+          document.getElementById('onboardingBanner').classList.add('hidden');
+        });
+
+        document.getElementById('btnLeaveComp').addEventListener('click', () => {
+          state.activeComp = null;
+          startNewGame();
+        });
+
+        // Bottom Nav & HUD Shortcuts
+        document.getElementById('navQuickMatch').addEventListener('click', () => {
+          leaveOnlineRoom(true);
+          state.activeComp = null;
+          startNewGame();
+        });
+        document.getElementById('navOnline').addEventListener('click', () => {
+          document.getElementById('onlineNicknameInput').value = profile.nickname || 'VillagePlayer';
+          document.getElementById('onlineModal').classList.remove('hidden');
+        });
+        document.getElementById('navCompetitions').addEventListener('click', () => {
+          renderCompetitions();
+          document.getElementById('compModal').classList.remove('hidden');
+        });
+        const openDaily = () => {
+          renderDailyModal();
+          document.getElementById('dailyModal').classList.remove('hidden');
+        };
+        document.getElementById('navDaily').addEventListener('click', openDaily);
+        document.getElementById('hudStreakBtn').addEventListener('click', openDaily);
+
+        const openShop = () => {
+          renderShop();
+          document.getElementById('shopModal').classList.remove('hidden');
+        };
+        document.getElementById('navShop').addEventListener('click', openShop);
+        document.getElementById('hudCardsBtn').addEventListener('click', openShop);
+
+        document.getElementById('navRules').addEventListener('click', () => {
+          document.getElementById('optMode').value = config.mode;
+          document.getElementById('optCols').value = String(config.cols);
+          document.getElementById('optStones').value = String(config.stones);
+          document.getElementById('optCapture').value = config.capture;
+          document.getElementById('optFreePick').checked = !!config.freePick;
+          document.getElementById('rulesModal').classList.remove('hidden');
+        });
+
+        // Online Lobby & Match Actions
+        document.getElementById('btnSaveNickname').addEventListener('click', () => {
+          const val = document.getElementById('onlineNicknameInput').value.trim();
+          if (val) {
+            profile.nickname = val;
+            saveProfile();
+            showFloatingCallout('Nickname Saved!', 'text-emerald-300');
+          }
+        });
+        document.getElementById('btnCreateRoom').addEventListener('click', createOnlineRoom);
+        document.getElementById('btnJoinCode').addEventListener('click', () => {
+          joinRoomByCode(document.getElementById('joinCodeInput').value);
+        });
+        document.getElementById('btnCancelWaiting').addEventListener('click', () => leaveOnlineRoom(true));
+
+        const copyInvite = () => {
+          if (!state.online) return;
+          const url = getInviteURL(state.online.roomId);
+          const temp = document.createElement('textarea');
+          temp.value = url;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            showFloatingCallout('🔗 Invite Link Copied!', 'text-emerald-300');
+          } catch (e) {}
+          document.body.removeChild(temp);
+        };
+        document.getElementById('btnCopyRoomLink').addEventListener('click', copyInvite);
+        document.getElementById('btnOnlineShare').addEventListener('click', copyInvite);
+
+        document.getElementById('btnWhatsappInvite').addEventListener('click', () => {
+          if (!state.online) return;
+          const url = getInviteURL(state.online.roomId);
+          const text = `Come play Moruba with me! Join Room ${state.online.roomId}: ${url}`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        });
+
+        document.getElementById('btnForfeit').addEventListener('click', async () => {
+          if (!state.online || !fb.ready || state.gameOver) return;
+          const opp = state.online.myPlayer === 1 ? 2 : 1;
+          await updateDoc(getRoomDocRef(state.online.roomId), {
+            status: 'finished',
+            winner: opp,
+            winReason: `${profile.nickname || 'Opponent'} forfeited the match.`
+          });
+        });
+
+        document.querySelectorAll('[data-react]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!state.online || !fb.ready) return;
+            await updateDoc(getRoomDocRef(state.online.roomId), {
+              reactionText: btn.dataset.react,
+              reactionFrom: profile.nickname || 'Player',
+              reactionTs: Date.now()
+            });
+          });
+        });
+
+        // Daily & Shop Actions
+        document.getElementById('btnClaimDaily').addEventListener('click', claimDailyCheckIn);
+        document.getElementById('tabBoards').addEventListener('click', () => { state.shopTab = 'boards'; renderShop(); });
+        document.getElementById('tabStones').addEventListener('click', () => { state.shopTab = 'stones'; renderShop(); });
+        document.getElementById('btnPaystackGo').addEventListener('click', handleCheckoutConfirm);
+
+        document.getElementById('btnRedeemCode').addEventListener('click', () => {
+          const code = document.getElementById('redeemInput').value.trim().toUpperCase();
+          const msg = document.getElementById('redeemMsg');
+          const itemId = SUPPORT_CODES[code];
+          if (!itemId) {
+            msg.textContent = 'Invalid support code. Check spelling and try again.';
+            msg.className = 'text-[11px] text-red-400';
+            msg.classList.remove('hidden');
+            return;
+          }
+          document.getElementById('redeemInput').value = '';
+          msg.classList.add('hidden');
+          document.getElementById('shopModal').classList.add('hidden');
+          grantItem(itemId, '(Support Code Redeemed)');
+        });
+
+        // Rules Actions
+        document.getElementById('btnCopyRules').addEventListener('click', copyRulesLink);
+        document.getElementById('btnApplyRules').addEventListener('click', () => {
+          config.mode = document.getElementById('optMode').value;
+          config.cols = parseInt(document.getElementById('optCols').value, 10);
+          config.stones = parseInt(document.getElementById('optStones').value, 10);
+          config.capture = document.getElementById('optCapture').value;
+          config.freePick = document.getElementById('optFreePick').checked;
+          leaveOnlineRoom(true);
+          state.activeComp = null;
+          document.getElementById('rulesModal').classList.add('hidden');
+          startNewGame();
+        });
+
+        // Victory Actions
+        document.getElementById('btnVictorySecondary').addEventListener('click', () => {
+          document.getElementById('victoryModal').classList.add('hidden');
+          openShop();
+        });
+        document.getElementById('btnVictoryPrimary').addEventListener('click', async () => {
+          if (state.online && fb.ready) {
+            const field = state.online.myPlayer === 1 ? 'rematch1' : 'rematch2';
+            document.getElementById('btnVictoryPrimary').textContent = 'Waiting for Opponent...';
+            await updateDoc(getRoomDocRef(state.online.roomId), { [field]: true });
+          } else if (state.activeComp) {
+            startCompetition(state.activeComp.id);
+          } else {
+            startNewGame();
+          }
+        });
+      }
+
+      window.onload = function () {
+        loadProfile();
+        bindEvents();
+        startNewGame();
+        processURLParams();
+        initFirebase();
+        updateMidnightCountdown();
+        setInterval(updateMidnightCountdown, 1000);
+
+        if (!profile.seenOnboarding) {
+          document.getElementById('onboardingBanner').classList.remove('hidden');
+        }
+        // Auto-open Daily Check-In once on a new calendar day
+        if (profile.lastClaimDate !== getTodayKey()) {
+          renderDailyModal();
+          document.getElementById('dailyModal').classList.remove('hidden');
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
