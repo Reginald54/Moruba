@@ -321,6 +321,13 @@
       z-index: 90;
     }
   </style>
+  <meta name="theme-color" content="#1d0f0a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="moruba-icon.svg" />
+  <link rel="apple-touch-icon" href="moruba-icon.svg" />
 </head>
 <body data-board="red_clay" class="antialiased selection:bg-amber-600/40">
 
@@ -886,17 +893,15 @@
      * Leave as-is when previewing in Canvas (auto-detected). When hosting as
      * index.html on GitHub Pages, paste your Firebase Web App config below:
      */
-    
-const CUSTOM_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBI3LhUQz2OL-4TOY3-EcOh7gqhQotZ3A",
-  authDomain: "moruba-90659.firebaseapp.com",
-  projectId: "moruba-90659",
-  storageBucket: "moruba-90659.firebasestorage.app",
-  messagingSenderId: "646152556605",
-  appId: "1:646152556605:web:ea308b084919c5c4e15a54",
-  measurementId: "G-85W6K4RCTZ"
-};
-    
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBI3LhUQz2OL-4TOY3-EcOh7gqhQotZ3A",
+      authDomain: "moruba-90659.firebaseapp.com",
+      projectId: "moruba-90659",
+      storageBucket: "moruba-90659.firebasestorage.app",
+      messagingSenderId: "646152556605",
+      appId: "1:646152556605:web:ea308b084919c5c4e15a54",
+      measurementId: "G-85W6K4RCTZ"
+    };
 
     /**
      * =========================================================================
@@ -2637,7 +2642,6 @@ const CUSTOM_FIREBASE_CONFIG = {
         state.awaitingFreePick = false;
         document.getElementById('victoryModal').classList.add('hidden');
         document.getElementById('onlineMatchBar').classList.add('hidden');
-        if (state.activeComp) {
           const comp = COMPETITIONS[state.activeComp.id];
           dom.compBanner.classList.remove('hidden');
           if (comp.id === 'daily_blitz') {
@@ -2860,6 +2864,13 @@ const CUSTOM_FIREBASE_CONFIG = {
         }
       };
     })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Offline support registration failed:', err));
+      });
+    }
   </script>
 </body>
 </html>

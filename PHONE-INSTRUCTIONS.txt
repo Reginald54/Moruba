@@ -1,0 +1,15 @@
+MORUBA VILLAGE — PHONE INSTALLATION
+
+These are the PWA website files for the existing four-row Moruba game.
+Upload/replace the files in the ROOT of the GitHub repository named Moruba:
+- index.html
+- manifest.webmanifest
+- service-worker.js
+- moruba-icon.svg
+
+Keep the files together in the repository root. GitHub Pages should publish from the main branch / root.
+
+After publishing, open https://reginald54.github.io/Moruba/ in Chrome on Android.
+Use Chrome menu (three dots) > Install app or Add to Home screen.
+
+Important: online multiplayer still depends on Firebase Firestore rules and connection setup. This PWA package does not claim to fix that. The APK is a separate next step after the PWA is live.
