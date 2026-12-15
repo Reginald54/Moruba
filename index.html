@@ -2635,7 +2635,7 @@
         state.awaitingFreePick = false;
         document.getElementById('victoryModal').classList.add('hidden');
         document.getElementById('onlineMatchBar').classList.add('hidden');
-          const comp = COMPETITIONS[state.activeComp.id];
+    {const comp = COMPETITIONS[state.activeComp.id];
           dom.compBanner.classList.remove('hidden');
           if (comp.id === 'daily_blitz') {
             dom.compBannerText.textContent = `⚡ Daily Blitz Challenge vs ${comp.opponent} (+${comp.jackpot} 🃏)`;
@@ -2846,6 +2846,7 @@
         initFirebase();
         updateMidnightCountdown();
         setInterval(updateMidnightCountdown, 1000);
+        
 
         if (!profile.seenOnboarding) {
           document.getElementById('onboardingBanner').classList.remove('hidden');
