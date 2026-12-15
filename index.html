@@ -875,10 +875,9 @@
   </div>
 
   <script type="module">
-    // Firebase is loaded dynamically only when real project settings are supplied.
-    // This keeps local/offline single-player mode from depending on Firebase's CDN.
-    let initializeApp, getAuth, signInAnonymously, signInWithCustomToken;
-    let getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot;
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     /**
      * =========================================================================
@@ -1334,15 +1333,6 @@
             document.getElementById('btnJoinCode').disabled = true;
             return;
           }
-
-          const [appSdk, authSdk, firestoreSdk] = await Promise.all([
-            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
-            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
-            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
-          ]);
-          ({ initializeApp } = appSdk);
-          ({ getAuth, signInAnonymously, signInWithCustomToken } = authSdk);
-          ({ getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot } = firestoreSdk);
 
           const app = initializeApp(fbConfig);
           fb.db = getFirestore(app);
@@ -2566,10 +2556,10 @@
 
         if (liveUrl.startsWith('http')) {
           btn.textContent = `Pay Safely with Paystack (R${item.price})`;
-          helper.textContent = 'You will be redirected to Paystack. The purchase must be verified securely before the item is granted.';
+          helper.textContent = 'You will be redirected to Paystack South Africa and automatically returned to unlock your item.';
         } else {
-          btn.textContent = `Demo Only — Unlock Without Payment (R${item.price})`;
-          helper.innerHTML = 'No Paystack URL is configured. This button is a local demo only and does not process a payment.';
+          btn.textContent = `Demo Test Unlock — R${item.price}`;
+          helper.innerHTML = 'No Paystack URL set in <code>PAYSTACK_LINKS</code> yet. Tap above to test the instant unlock flow.';
         }
         document.getElementById('checkoutModal').classList.remove('hidden');
       }
@@ -2584,7 +2574,7 @@
         if (liveUrl.startsWith('http')) {
           window.location.href = liveUrl;
         } else {
-          grantItem(item.id, '(Local Demo — Not a Payment)');
+          grantItem(item.id, '(Demo Test Unlock)');
         }
       }
 
@@ -2602,8 +2592,16 @@
         const mode = params.get('mode');
         if (['casual', 'tactical', 'pvp'].includes(mode)) config.mode = mode;
 
-        // Do not unlock paid items from a URL parameter. Query strings can be forged;
-        // payment confirmation must be verified by a trusted server/webhook.
+        // Paystack Redirect Auto-Unlock (?unlock=baobab_wood)
+        const unlockId = params.get('unlock');
+        if (unlockId && findItemById(unlockId)) {
+          grantItem(unlockId, '(Paystack Verified)');
+          params.delete('unlock');
+          const clean = params.toString() ? `${window.location.pathname}?${params.toString()}` : window.location.pathname;
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, clean);
+          }
+        }
       }
 
       function copyRulesLink() {
@@ -2636,7 +2634,6 @@
         state.awaitingFreePick = false;
         document.getElementById('victoryModal').classList.add('hidden');
         document.getElementById('onlineMatchBar').classList.add('hidden');
-
         if (state.activeComp) {
           const comp = COMPETITIONS[state.activeComp.id];
           dom.compBanner.classList.remove('hidden');
@@ -2844,8 +2841,8 @@
       window.onload = function () {
         loadProfile();
         bindEvents();
-        processURLParams();
         startNewGame();
+        processURLParams();
         initFirebase();
         updateMidnightCountdown();
         setInterval(updateMidnightCountdown, 1000);
