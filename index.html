@@ -2838,14 +2838,22 @@
         });
       }
 
-      window.onload = function () {
-        loadProfile();
-        bindEvents();
-        startNewGame();
-        processURLParams();
-        initFirebase();
-        updateMidnightCountdown();
-        setInterval(updateMidnightCountdown, 1000);
+    function initApp() {
+  loadProfile();
+  bindEvents();
+  startNewGame();
+  processURLParams();
+  initFirebase();
+  updateMidnightCountdown();
+  setInterval(updateMidnightCountdown, 1000);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+    }
+            
         
 
         if (!profile.seenOnboarding) {
