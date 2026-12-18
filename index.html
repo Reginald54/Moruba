@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Moruba Village — Traditional 4-Row Strategy Game</title>
+  <meta name="theme-color" content="#24130b" />
+  <meta name="description" content="Play Moruba Village, the traditional four-row stone-sowing strategy game. Challenge yourself and friends." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -321,15 +325,27 @@
       z-index: 90;
     }
   </style>
-  <meta name="theme-color" content="#1d0f0a" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="moruba-icon.svg" />
-  <link rel="apple-touch-icon" href="moruba-icon.svg" />
 </head>
 <body data-board="red_clay" class="antialiased selection:bg-amber-600/40">
+
+  <!-- MORUBA VILLAGE WELCOME / INTRO SCREEN -->
+  <section id="welcomeScreen" class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-5 text-center" style="background:radial-gradient(circle at 50% 18%,#70401f 0%,#24130b 48%,#090503 100%);">
+    <div class="w-full max-w-xl py-8">
+      <div class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-300/70 bg-gradient-to-br from-amber-400 to-orange-900 shadow-2xl">
+        <span class="font-display text-4xl font-extrabold text-amber-50">M</span>
+      </div>
+      <p class="mb-3 text-xs font-bold uppercase tracking-[.35em] text-amber-300">The village awaits</p>
+      <h1 class="font-display text-4xl font-extrabold tracking-wide text-amber-100 sm:text-6xl">MORUBA<br><span class="text-amber-400">VILLAGE</span></h1>
+      <p class="mx-auto mt-5 max-w-md text-base leading-relaxed text-orange-100/90 sm:text-lg">Gather your stones. Think ahead. Outsmart your opponent. Experience the traditional four-row Moruba game.</p>
+      <div class="mx-auto mt-7 grid max-w-md grid-cols-3 gap-2 text-xs text-amber-100/90">
+        <div class="rounded-2xl border border-amber-300/20 bg-black/25 p-3"><div class="text-2xl">🪨</div><strong>Classic board</strong></div>
+        <div class="rounded-2xl border border-amber-300/20 bg-black/25 p-3"><div class="text-2xl">🧠</div><strong>Play &amp; learn</strong></div>
+        <div class="rounded-2xl border border-amber-300/20 bg-black/25 p-3"><div class="text-2xl">🏆</div><strong>Win rewards</strong></div>
+      </div>
+      <button id="btnEnterVillage" class="mt-8 min-h-14 w-full max-w-md rounded-2xl border border-yellow-200/60 bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-600 px-6 py-4 text-base font-extrabold tracking-wide text-stone-950 shadow-[0_12px_40px_rgba(245,158,11,.25)] transition hover:scale-[1.02]">ENTER THE VILLAGE&nbsp; →</button>
+      <p class="mt-4 text-xs text-amber-100/55">Free to play • Built around the four-row Moruba board</p>
+    </div>
+  </section>
 
   <!-- Confetti Canvas -->
   <canvas id="confettiCanvas"></canvas>
@@ -2642,6 +2658,7 @@
         state.awaitingFreePick = false;
         document.getElementById('victoryModal').classList.add('hidden');
         document.getElementById('onlineMatchBar').classList.add('hidden');
+        if (state.activeComp) {
           const comp = COMPETITIONS[state.activeComp.id];
           dom.compBanner.classList.remove('hidden');
           if (comp.id === 'daily_blitz') {
@@ -2671,6 +2688,10 @@
       // 14. EVENT BINDINGS & INIT
       // =========================================================================
       function bindEvents() {
+        const enterButton = document.getElementById('btnEnterVillage');
+        if (enterButton) enterButton.addEventListener('click', () => {
+          document.getElementById('welcomeScreen').classList.add('hidden');
+        });
         document.querySelectorAll('[data-close]').forEach(btn => {
           btn.addEventListener('click', () => {
             document.getElementById(btn.dataset.close).classList.add('hidden');
@@ -2866,10 +2887,8 @@
     })();
   </script>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Offline support registration failed:', err));
-      });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
   </script>
 </body>
