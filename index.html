@@ -789,8 +789,9 @@
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300/90 mb-1">Quick Match Mode</label>
           <select id="optMode" class="w-full min-h-[44px] rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-amber-50">
-            <option value="tactical">vs Tactical AI</option>
-            <option value="casual">vs Casual AI</option>
+            <option value="casual">Beginner — Easy opponent</option>
+            <option value="medium">Intermediate — Balanced opponent</option>
+            <option value="tactical">Expert — Strong opponent</option>
             <option value="pvp">2 Players (Pass &amp; Play)</option>
           </select>
         </div>
@@ -1308,7 +1309,7 @@
         stones: 2,
         capture: 'both', // 'both' | 'inner'
         freePick: false,
-        mode: 'tactical' // 'casual' | 'medium' | 'tactical' | 'pvp'
+        mode: 'tactical' // 'casual' (Beginner) | 'medium' (Intermediate) | 'tactical' (Expert) | 'pvp'
       };
 
       const state = {
@@ -2614,7 +2615,7 @@
         const cap = params.get('cap');
         if (['both', 'inner'].includes(cap)) config.capture = cap;
         const mode = params.get('mode');
-        if (['casual', 'tactical', 'pvp'].includes(mode)) config.mode = mode;
+        if (['casual', 'medium', 'tactical', 'pvp'].includes(mode)) config.mode = mode;
 
         // Paystack Redirect Auto-Unlock (?unlock=baobab_wood)
         const unlockId = params.get('unlock');
@@ -2672,7 +2673,7 @@
           dom.modeSubtitle.textContent = `4×${config.cols} • Competition`;
         } else {
           dom.compBanner.classList.add('hidden');
-          const label = config.mode === 'pvp' ? '2 Players' : config.mode === 'casual' ? 'Casual AI' : 'Tactical AI';
+          const label = config.mode === 'pvp' ? '2 Players' : config.mode === 'casual' ? 'Beginner AI' : config.mode === 'medium' ? 'Intermediate AI' : 'Expert AI';
           dom.p1Name.textContent = config.mode === 'pvp' ? 'Player 1' : 'You';
           dom.p2Name.textContent = config.mode === 'pvp' ? 'Player 2' : label;
           dom.modeSubtitle.textContent = `4×${config.cols} • Quick Match (${label})`;
