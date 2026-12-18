@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Moruba Village — Traditional 4-Row Strategy Game</title>
   <meta name="theme-color" content="#24130b" />
+  <meta name="application-name" content="Moruba Village" />
   <meta name="description" content="Play Moruba Village, the traditional four-row stone-sowing strategy game. Challenge yourself and friends." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -518,7 +519,7 @@
        BOTTOM NAVIGATION / ACTION BAR
        ========================================================================= -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#140b07]/95 backdrop-blur-md border-t border-amber-400/20 px-1.5 py-1.5">
-    <div class="max-w-4xl mx-auto grid grid-cols-7 gap-1">
+    <div class="max-w-4xl mx-auto grid grid-cols-6 gap-1">
       <button id="navQuickMatch" class="touch-btn rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-amber-100 transition">
         <span class="text-base leading-none">⚔️</span><span>Quick</span>
       </button>
@@ -536,47 +537,11 @@
       <button id="navShop" class="touch-btn rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-amber-200 transition">
         <span class="text-base leading-none">🎨</span><span>Shop</span>
       </button>
-      <button id="navProfile" class="touch-btn rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-sky-200 transition">
-        <span class="text-base leading-none">👤</span><span>Profile</span>
-      </button>
       <button id="navRules" class="touch-btn rounded-xl hover:bg-stone-800/80 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold text-stone-200 transition">
         <span class="text-base leading-none">⚙️</span><span>Rules</span>
       </button>
     </div>
   </nav>
-
-  <!-- PLAYER PROFILE & STATISTICS -->
-  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto modal-scroll rounded-3xl bg-[#24150e] border border-sky-300/35 shadow-2xl">
-      <div class="px-5 py-4 border-b border-amber-200/15 flex items-center justify-between bg-[#1c100a]">
-        <div><h2 class="font-display font-bold text-lg text-sky-200">👤 Village Player Profile</h2><p class="text-[11px] text-amber-100/65">Your journey in Moruba Village</p></div>
-        <button data-close="profileModal" class="touch-btn rounded-full bg-stone-800 text-stone-200 text-sm">✕</button>
-      </div>
-      <div class="p-4 space-y-4">
-        <div class="rounded-2xl p-4 bg-stone-950/70 border border-amber-200/15 flex items-center gap-3">
-          <div id="profileAvatarPreview" class="w-14 h-14 shrink-0 rounded-full bg-amber-500/15 border border-amber-300/35 flex items-center justify-center text-3xl">🦁</div>
-          <div class="min-w-0 flex-1"><div id="profileDisplayName" class="font-extrabold text-lg text-amber-100 truncate">VillagePlayer</div><div class="text-[11px] text-amber-200/65">Moruba Village Player</div></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div class="rounded-xl p-3 bg-stone-950/70 border border-amber-200/10"><div class="text-[10px] uppercase text-stone-400">Games played</div><div id="profileGames" class="text-2xl font-extrabold text-amber-200">0</div></div>
-          <div class="rounded-xl p-3 bg-stone-950/70 border border-amber-200/10"><div class="text-[10px] uppercase text-stone-400">Wins</div><div id="profileWins" class="text-2xl font-extrabold text-emerald-300">0</div></div>
-          <div class="rounded-xl p-3 bg-stone-950/70 border border-amber-200/10"><div class="text-[10px] uppercase text-stone-400">Losses</div><div id="profileLosses" class="text-2xl font-extrabold text-rose-300">0</div></div>
-          <div class="rounded-xl p-3 bg-stone-950/70 border border-amber-200/10"><div class="text-[10px] uppercase text-stone-400">Win rate</div><div id="profileWinRate" class="text-2xl font-extrabold text-sky-300">0%</div></div>
-          <div class="rounded-xl p-3 bg-stone-950/70 border border-amber-200/10"><div class="text-[10px] uppercase text-stone-400">Current streak</div><div id="profileCurrentStreak" class="text-xl font-extrabold text-orange-300">🔥 0</div></div>
-          <div class="rounded-xl p-3 bg-stone-950/70 border border-amber-200/10"><div class="text-[10px] uppercase text-stone-400">Best streak</div><div id="profileBestStreak" class="text-xl font-extrabold text-yellow-300">🏆 0</div></div>
-        </div>
-        <div class="rounded-xl p-3 bg-stone-950/70 border border-amber-200/10"><div class="text-xs font-bold text-amber-200 mb-2">Recent matches</div><div id="profileRecentMatches" class="space-y-1 text-xs text-stone-300">No matches recorded yet.</div></div>
-        <div class="rounded-xl p-3 bg-stone-950/70 border border-amber-200/10 space-y-2">
-          <label for="profileNameInput" class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">Player name</label>
-          <input id="profileNameInput" maxlength="16" class="w-full min-h-11 rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-sm text-amber-50" placeholder="Enter your player name" />
-          <label for="profileAvatarInput" class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">Choose avatar</label>
-          <select id="profileAvatarInput" class="w-full min-h-11 rounded-xl bg-stone-900 border border-amber-200/20 px-3 text-sm text-amber-50"><option>🦁</option><option>🐘</option><option>🦒</option><option>🦓</option><option>🐆</option><option>🦅</option><option>🐃</option><option>🐊</option><option>🌍</option><option>👑</option></select>
-          <button id="btnSaveProfile" class="touch-btn w-full min-h-11 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 text-white text-sm font-extrabold">Save Profile</button>
-          <p class="text-[10px] text-stone-500">Your profile and match statistics are saved on this device.</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- =========================================================================
        ONLINE MULTIPLAYER LOBBY MODAL (FIREBASE FIRESTORE)
@@ -681,10 +646,35 @@
           <h2 class="font-display font-bold text-base sm:text-lg text-yellow-200">🏆 Village Competitions</h2>
           <p class="text-[11px] text-amber-200/65">Win matches &amp; trophies to earn collectible Moruba Cards</p>
         </div>
-        <button data-close="compModal" class="touch-btn rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm flex items-center justify-center">✕</button>
+        <div class="flex items-center gap-2">
+          <button id="btnOpenLeaderboard" class="touch-btn px-3 rounded-xl bg-yellow-500/20 border border-yellow-400/30 text-[11px] font-bold text-yellow-200">📊 Rankings</button>
+          <button data-close="compModal" class="touch-btn rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm flex items-center justify-center">✕</button>
+        </div>
       </div>
       <div id="compList" class="p-4 space-y-3.5 overflow-y-auto modal-scroll">
         <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCAL PLAYER RANKINGS: personal device statistics, not a global leaderboard -->
+  <div id="leaderboardModal" class="fixed inset-0 z-[55] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-3xl bg-[#1f130d] border border-yellow-400/40 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 flex items-center justify-between border-b border-amber-200/15 bg-[#140b07]">
+        <div><h2 class="font-display font-bold text-lg text-yellow-200">📊 Village Rankings</h2><p class="text-[11px] text-amber-200/65">Your personal record</p></div>
+        <button id="btnCloseLeaderboard" class="touch-btn rounded-full bg-stone-800 px-3 text-stone-200">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="rounded-2xl bg-stone-950/70 border border-yellow-400/20 p-4 text-center">
+          <div class="text-xs text-amber-200/70">Village player</div><div id="rankPlayerName" class="font-display text-xl font-bold text-yellow-200">VillagePlayer</div>
+          <div id="rankWinRate" class="text-3xl font-extrabold text-emerald-300 mt-2">0%</div><div class="text-[10px] uppercase tracking-wider text-stone-400">Win rate</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-stone-900 p-3"><div id="rankGames" class="text-xl font-bold text-amber-200">0</div><div class="text-[10px] text-stone-400">Played</div></div>
+          <div class="rounded-xl bg-stone-900 p-3"><div id="rankWins" class="text-xl font-bold text-emerald-300">0</div><div class="text-[10px] text-stone-400">Wins</div></div>
+          <div class="rounded-xl bg-stone-900 p-3"><div id="rankLosses" class="text-xl font-bold text-rose-300">0</div><div class="text-[10px] text-stone-400">Losses</div></div>
+        </div>
+        <p class="text-[11px] leading-relaxed text-stone-400">These rankings are saved on this device only. A real global leaderboard needs a secured online player database and anti-cheat checks; this screen does not pretend to rank all players.</p>
       </div>
     </div>
   </div>
@@ -1177,10 +1167,6 @@
         lifetimeWins: 0,
         gamesPlayed: 0,
         lifetimeLosses: 0,
-        currentWinStreak: 0,
-        bestWinStreak: 0,
-        avatar: '🦁',
-        recentResults: [],
         seenOnboarding: false
       });
 
@@ -1196,8 +1182,7 @@
               ...parsed,
               unlockedBoards: Array.from(new Set(['red_clay', ...(parsed.unlockedBoards || [])])),
               unlockedStones: Array.from(new Set(['river_pebbles', ...(parsed.unlockedStones || [])])),
-              compProgress: { ...defaultProfile().compProgress, ...(parsed.compProgress || {}) },
-              recentResults: Array.isArray(parsed.recentResults) ? parsed.recentResults : []
+              compProgress: { ...defaultProfile().compProgress, ...(parsed.compProgress || {}) }
             };
           }
         } catch (e) {
@@ -2186,47 +2171,17 @@
       // =========================================================================
       // 9. MATCH END, CARD REWARDS & COMPETITION PROGRESSION
       // =========================================================================
-      function recordProfileResult(won) {
-        profile.gamesPlayed = (profile.gamesPlayed || 0) + 1;
-        if (won) {
-          profile.lifetimeWins = (profile.lifetimeWins || 0) + 1;
-          profile.currentWinStreak = (profile.currentWinStreak || 0) + 1;
-          profile.bestWinStreak = Math.max(profile.bestWinStreak || 0, profile.currentWinStreak);
-        } else {
-          profile.lifetimeLosses = (profile.lifetimeLosses || 0) + 1;
-          profile.currentWinStreak = 0;
-        }
-        const modeLabel = state.online ? 'Online' : (config.mode === 'pvp' && !state.activeComp ? 'Local 2-player' : state.activeComp ? 'Competition' : `${config.mode === 'casual' ? 'Beginner' : config.mode === 'medium' ? 'Intermediate' : 'Expert'} AI`);
-        profile.recentResults = Array.isArray(profile.recentResults) ? profile.recentResults : [];
-        profile.recentResults.unshift({ result: won ? 'Win' : 'Loss', mode: modeLabel, date: new Date().toLocaleDateString() });
-        profile.recentResults = profile.recentResults.slice(0, 6);
-      }
-
-      function renderProfile() {
-        const name = profile.nickname || 'VillagePlayer';
-        const avatar = profile.avatar || '🦁';
-        const played = profile.gamesPlayed || 0;
-        const wins = profile.lifetimeWins || 0;
-        document.getElementById('profileAvatarPreview').textContent = avatar;
-        document.getElementById('profileDisplayName').textContent = name;
-        document.getElementById('profileGames').textContent = played;
-        document.getElementById('profileWins').textContent = wins;
-        document.getElementById('profileLosses').textContent = profile.lifetimeLosses || 0;
-        document.getElementById('profileWinRate').textContent = `${played ? Math.round(wins / played * 100) : 0}%`;
-        document.getElementById('profileCurrentStreak').textContent = `🔥 ${profile.currentWinStreak || 0}`;
-        document.getElementById('profileBestStreak').textContent = `🏆 ${profile.bestWinStreak || 0}`;
-        document.getElementById('profileNameInput').value = name;
-        document.getElementById('profileAvatarInput').value = avatar;
-        const recent = document.getElementById('profileRecentMatches');
-        const matches = Array.isArray(profile.recentResults) ? profile.recentResults : [];
-        recent.innerHTML = matches.length ? matches.map(m => `<div class="flex items-center justify-between gap-2 border-b border-white/5 py-1"><span class="${m.result === 'Win' ? 'text-emerald-300' : 'text-rose-300'} font-bold">${m.result === 'Win' ? '✓' : '×'} ${m.result}</span><span class="text-stone-400">${m.mode || 'Match'}</span><span class="text-stone-500">${m.date || ''}</span></div>`).join('') : 'No matches recorded yet.';
-      }
-
       function handleMatchEnd(winner, reason) {
         let cardsEarned = 0;
         let extraMsg = reason;
         const myP = state.online ? state.online.myPlayer : 1;
         const iWon = winner === myP;
+        // Keep personal lifetime totals on this device. Online results are counted once per room.
+        if (!state.online || !state.online.awardedMatch) {
+          profile.gamesPlayed = (profile.gamesPlayed || 0) + 1;
+          if (iWon) profile.lifetimeWins = (profile.lifetimeWins || 0) + 1;
+          else profile.lifetimeLosses = (profile.lifetimeLosses || 0) + 1;
+        }
 
         if (state.activeComp || state.online) {
           profile.quests.comp1.progress = 1;
@@ -2235,7 +2190,6 @@
         if (state.online) {
           if (!state.online.awardedMatch) {
             state.online.awardedMatch = true;
-            recordProfileResult(iWon);
             cardsEarned = iWon ? 10 : 3;
             profile.cards += cardsEarned;
             if (iWon) {
@@ -2244,9 +2198,7 @@
               launchConfetti();
             }
           }
-        } else {
-          recordProfileResult(winner === 1);
-          if (winner === 1) {
+        } else if (winner === 1) {
           profile.quests.win1.progress = 1;
           Sound.fanfare();
           launchConfetti();
@@ -2278,8 +2230,8 @@
           }
 
           if (cardsEarned > 0) profile.cards += cardsEarned;
-          }
-          if (winner !== 1 && state.activeComp && state.activeComp.id !== 'daily_blitz') {
+        } else {
+          if (state.activeComp && state.activeComp.id !== 'daily_blitz') {
             profile.compProgress[state.activeComp.id] = 0;
             extraMsg = 'Knocked out of the tournament! Try the bracket again.';
             state.activeComp = null;
@@ -2768,6 +2720,18 @@
       // =========================================================================
       // 14. EVENT BINDINGS & INIT
       // =========================================================================
+      function renderLocalLeaderboard() {
+        const games = Number(profile.gamesPlayed || 0);
+        const wins = Number(profile.lifetimeWins || 0);
+        const losses = Number(profile.lifetimeLosses || 0);
+        const rate = games ? Math.round((wins / games) * 100) : 0;
+        document.getElementById('rankPlayerName').textContent = profile.nickname || 'VillagePlayer';
+        document.getElementById('rankWinRate').textContent = `${rate}%`;
+        document.getElementById('rankGames').textContent = games;
+        document.getElementById('rankWins').textContent = wins;
+        document.getElementById('rankLosses').textContent = losses;
+      }
+
       function bindEvents() {
         const enterButton = document.getElementById('btnEnterVillage');
         if (enterButton) enterButton.addEventListener('click', () => {
@@ -2809,6 +2773,13 @@
           renderCompetitions();
           document.getElementById('compModal').classList.remove('hidden');
         });
+        document.getElementById('btnOpenLeaderboard').addEventListener('click', () => {
+          renderLocalLeaderboard();
+          document.getElementById('leaderboardModal').classList.remove('hidden');
+        });
+        document.getElementById('btnCloseLeaderboard').addEventListener('click', () => {
+          document.getElementById('leaderboardModal').classList.add('hidden');
+        });
         const openDaily = () => {
           renderDailyModal();
           document.getElementById('dailyModal').classList.remove('hidden');
@@ -2822,21 +2793,6 @@
         };
         document.getElementById('navShop').addEventListener('click', openShop);
         document.getElementById('hudCardsBtn').addEventListener('click', openShop);
-
-        document.getElementById('navProfile').addEventListener('click', () => {
-          renderProfile();
-          document.getElementById('profileModal').classList.remove('hidden');
-        });
-        document.getElementById('btnSaveProfile').addEventListener('click', () => {
-          const name = document.getElementById('profileNameInput').value.trim().slice(0, 16);
-          if (!name) { showFloatingCallout('Enter a player name', 'text-rose-300'); return; }
-          profile.nickname = name;
-          profile.avatar = document.getElementById('profileAvatarInput').value || '🦁';
-          saveProfile();
-          document.getElementById('onlineNicknameInput').value = name;
-          renderProfile();
-          showFloatingCallout('Profile Saved!', 'text-emerald-300');
-        });
 
         document.getElementById('navRules').addEventListener('click', () => {
           document.getElementById('optMode').value = config.mode;
